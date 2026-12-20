@@ -11,7 +11,9 @@ test("every canonical skill is discoverable, indexed and independently reviewabl
     ),
   );
   const index = read(home + "docs/standards.md");
-  assert.deepEqual(new Set(skills), references);
+  // The user-invoked setup skill is never part of an execution plan.
+  assert(!references.has("init"));
+  assert.deepEqual(new Set(skills), new Set([...references, "init"]));
   for (const id of skills) {
     const source = read(home + "skills/" + id + "/SKILL.md");
     const [prefix, front, body] = source.split(/^---$/m);
@@ -71,5 +73,7 @@ test("Claude marketplace resolves the canonical root plugin and README commands"
   assert.equal(plugin.repository, "https://github.com/brideo/upturn-flow");
   const readme = read(home + "README.md");
   assert.ok(readme.includes("/plugin marketplace add brideo/upturn-flow"));
-  assert.ok(readme.includes(`/plugin install ${plugin.name}@${marketplace.name}`));
+  assert.ok(
+    readme.includes(`/plugin install ${plugin.name}@${marketplace.name}`),
+  );
 });

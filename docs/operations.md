@@ -1,5 +1,13 @@
 # Operator and author reference
 
+## Project interviews and presets
+
+Invoke `/upturn-flow:init` in Claude Code at the Git root. This explicitly invoked skill interviews the operator and proposes edits with Claude’s native file tools. No local runner or plugin installation script executes during discovery. Refer to the [interview](../skills/init/SKILL.md) and [example answers on disk](../skills/init/references/setup.md). Without a runner the file review is manual.
+
+Each `.upturn-flow/flows/<name>.json` follows the [preset schema](../schemas/preset.json). Use lowercase letters, digits and single hyphens, starting with a letter. A preset references one built-in workflow directly. It cannot shadow a built-in, chain presets, replace gate policy, supply commands or expand scope. Only page flows accept a route. Drafts may omit the route while pending decisions remain. An empty pending list is required to start a named run. A contradictory --path fails. An extra --brief adds context without discarding recorded criteria. Task packs include the name and criteria. The report records the underlying workflow and resolved brief.
+
+`upturn-flow init --dry-run` reports discovered profiles, technology hints, file creation proposals, managed drift and pending decisions without writing files. It checks structure, not business correctness or command availability. Running init again preserves existing configuration and managed assets. Use update for a version change. A draft blocks its own named run only. Always enforce requirements shared across flows in the project configuration.
+
 ## Configuration
 
 Use [the input schema](../schemas/config.json) and the [Laravel](../examples/laravel/upturn-flow.yml), [Magento](../examples/magento/upturn-flow.yml) or [Next.js](../examples/nextjs/upturn-flow.yml) examples. The CLI accepts --config followed by a relative path at the Git root. Repeat custom config and profile flags on resume. Use --profile with comma-separated profile IDs. Unknown keys and references fail. Keep policy outside the writable scope.

@@ -52,3 +52,9 @@ Local verification on 2026-12-20, macOS, Node 22.23.2, npm 12.2.3. The checkboxe
 - [x] Verify a clean source copy, locked offline installation, compilation, npm pack, tarball installation, installed executable, consumer lifecycle and same-version refresh with scripts/pack-test.mjs.
 - [x] Run FLOW_VALIDATE_CLAUDE=1 npm test with 45 passing tests, zero failures or skips. Test count includes controlled simulations.
 - [ ] Confirm registry dependency audit, real release pin, independent transport integrity, licensing and owner approval. No commits, push, publication or deployment.
+
+## 0.1.1 • Project interview
+
+- [x] Validate and install the root marketplace in a disposable Claude Code configuration. Confirm discovery of the manual setup skill and its reference.
+- [x] Test Magento and Hyvä discovery with synthetic manifests, read-only previews, idempotence, pending decisions, invalid overrides and saved task criteria in tests/interview.test.mjs.
+- [ ] Exercise the conversation with a live Claude Code session. Confirm the user can cancel without edits, revise answers, approve the final diff and resume an incomplete interview from a saved draft.

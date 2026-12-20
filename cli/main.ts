@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { projectFlows, resolveFlow } from "../core/presets.js";
 import { parseArgs } from "node:util";
 import { basename, resolve } from "node:path";
 import { existsSync, writeFileSync } from "node:fs";
@@ -19,7 +20,7 @@ import { lifecycle, tools } from "../core/install.js";
 import { drive, start, version } from "../core/engine.js";
 import { doctor } from "../core/doctor.js";
 const help = `Upturn Flow
-init | doctor | status | list skills|workflows|tools|profiles|loops|gates
+init [--dry-run] | doctor | status | list skills|workflows|tools|profiles|loops|gates
 install --tool NAME|all | update --version vX.Y.Z | uninstall [--dry-run]
 run WORKFLOW [--tool NAME] [--mode assisted|native|cli] [--brief TEXT] [--max-iterations N]
 validate [--code] | resume ID | report ID
@@ -62,7 +63,13 @@ async function main() {
     const items = new Map([
       ["tools", tools],
       ["skills", c.skills],
-      ["workflows", [...c.flows.keys()]],
+      [
+        "workflows",
+        [
+          ...c.flows.keys(),
+          ...(arg === "workflows" ? projectFlows().map((p) => p.name) : []),
+        ],
+      ],
       ["profiles", [...c.profiles.keys()]],
       ["loops", [...c.loops.keys()]],
       ["gates", [...c.gates.keys()]],
@@ -77,36 +84,49 @@ async function main() {
   )
     throw Error("Run at Git repository root");
   const file = safe(o.config ?? "upturn-flow.yml");
-  if (o["dry-run"] && !["install", "uninstall", "update"].includes(cmd))
+  if (o["dry-run"] && !["init", "install", "uninstall", "update"].includes(cmd))
     throw Error("Dry run for lifecycle only");
   if (cmd === "init") {
-    safe(".upturn-flow/lock.json");
-    safe(".upturn-flow/.gitignore");
-    if (existsSync(".upturn-flow/lock.json"))
-      throw Error("Already initialized");
+    const lockFile = safe(".upturn-flow/lock.json");
+    const ignore = safe(".upturn-flow/.gitignore");
+    if (
+      [lockFile, ignore].includes(file) ||
+      file.startsWith(".upturn-flow/flows/") ||
+      file.startsWith(".upturn-flow/runs/")
+    )
+      throw Error("Reserved configuration path");
     const info = discover();
-    if (!existsSync(file))
-      writeFileSync(
-        file,
-        stringify(
-          config.parse({
-            schema_version: 1,
-            project: { name: basename(process.cwd()), profiles: info.profiles },
-          }),
-        ),
-        { flag: "wx" },
-      );
-    const cfg = resolveConfig(file);
-    mkdir(".upturn-flow");
-    if (!existsSync(safe(".upturn-flow/.gitignore")))
-      writeFileSync(".upturn-flow/.gitignore", "/runs/\n/busy\n", {
-        flag: "wx",
-      });
-    return {
-      ...lifecycle(cmd, cfg),
+    const cfg = existsSync(file)
+      ? resolveConfig(file)
+      : config.parse({
+          schema_version: 1,
+          project: { name: basename(process.cwd()), profiles: info.profiles },
+        });
+    const presets = projectFlows().map(({ name, workflow, pending }) => ({
+      name,
+      workflow,
+      pending,
+    }));
+    const hasLock = existsSync(lockFile);
+    if (hasLock && !existsSync(file))
+      throw Error("Restore missing project config before reinitialising");
+    const existing = hasLock ? lifecycle("status", cfg) : undefined;
+    const create = [file, ignore, lockFile].filter((p) => !existsSync(p));
+    const result = {
       info,
+      presets,
+      create,
+      installedVersion: existing?.lock?.version,
+      runnerVersion: version,
+      drift: existing?.drift ?? [],
       suggestions: cfg.project.profiles.map((p) => c.profiles.get(p)?.commands),
     };
+    if (o["dry-run"]) return { ...result, dryRun: true };
+    if (!existsSync(file)) writeFileSync(file, stringify(cfg), { flag: "wx" });
+    mkdir(".upturn-flow");
+    if (!existsSync(ignore))
+      writeFileSync(ignore, "/runs/\n/busy\n", { flag: "wx" });
+    return { ...(hasLock ? {} : lifecycle(cmd, cfg)), ...result };
   }
   if (cmd === "report" || cmd === "resume") {
     if (!/^[a-f0-9-]{36}$/.test(arg)) throw Error("Invalid run ID");
@@ -164,14 +184,12 @@ async function main() {
   )
     throw Error("Resolve version or drift before running");
   execFileSync("git", ["check-ignore", "-q", ".upturn-flow/runs/test"]);
-  return lock(async () =>
-    start(
-      cfg,
-      cmd === "validate" ? (o.code ? "review-code" : "audit-page") : arg,
-      o,
-      cmd === "validate",
-    ),
-  );
+  return lock(async () => {
+    if (cmd === "validate")
+      return start(cfg, o.code ? "review-code" : "audit-page", o, true);
+    const selected = resolveFlow(arg, o);
+    return start(cfg, selected.workflow, selected.options);
+  });
 }
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () => abort.abort());

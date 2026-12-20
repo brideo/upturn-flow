@@ -13,6 +13,17 @@ const v = z.literal(1),
   commands = z.record(id, z.array(str).min(1));
 const obj = z.strictObject;
 export const profile = obj({ schema_version: v, id, skills: ids, commands });
+export const preset = obj({
+  schema_version: v,
+  workflow: id,
+  path: z
+    .string()
+    .regex(/^\/(?!\/)[^\\?#\s]*$/)
+    .optional(),
+  brief: str.max(4000),
+  criteria: z.array(str.max(1000)).min(1).max(50),
+  pending: z.array(str.max(1000)).max(50),
+});
 export const flow = obj({
   schema_version: v,
   id,
@@ -333,6 +344,13 @@ export function discover() {
   return {
     profiles: profiles.length ? profiles : ["generic"],
     scripts: Object.keys(pkg.scripts || {}),
+    technologies: Object.keys(deps)
+      .filter(
+        (key) =>
+          key.startsWith("hyva-themes/") ||
+          ["alpinejs", "tailwindcss"].includes(key),
+      )
+      .sort(),
     instructions: [
       "AGENTS.md",
       "CLAUDE.md",
@@ -355,7 +373,8 @@ export function resolveConfig(file: string, override?: string) {
   for (const p of cfg.project.profiles)
     if (!c.profiles.has(p)) throw Error("Unknown profile " + p);
   for (const s of cfg.skills.enable)
-    if (!c.skills.includes(s)) throw Error("Unknown skill " + s);
+    if (s === "init" || !c.skills.includes(s))
+      throw Error("Unknown or setup-only skill " + s);
   for (const key of Object.keys(cfg.quality.commands))
     if (/^(review-|required-|project$|approval$|secret-scan$)/.test(key))
       throw Error("Reserved command name " + key);
