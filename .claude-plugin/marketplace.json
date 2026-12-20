@@ -1,0 +1,12 @@
+{
+  "name": "upturn-flow",
+  "owner": { "name": "Upturn Studio" },
+  "description": "Upturn Flow engineering skills for Claude Code",
+  "plugins": [
+    {
+      "name": "upturn-flow",
+      "source": "./",
+      "description": "Review and improve software with portable engineering skills."
+    }
+  ]
+}

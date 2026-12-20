@@ -19,6 +19,10 @@ D rows have no verified version floor. Check discovery and enabled features in t
 
 Headless requires a preauthenticated, trusted local tool, trusted workspace, PATH and configuration, with reviewed integrations. Each process receives its task on stdin. Codex uses ephemeral sessions and read-only or workspace-write sandbox. Claude uses restricted mode, strict MCP configuration, no session persistence, Read/Glob/Grep, with Edit/Write and acceptEdits only for builders. These flags do not isolate an untrusted project or enforce a narrow per-file allowlist. Use disposable worktrees and restricted environments. No authentication or external model call occurs during install. Doctor detects path hints and probes only Codex/Claude versions.
 
+## Claude Code GitHub marketplace
+
+Add `brideo/upturn-flow` with `/plugin marketplace add brideo/upturn-flow`, then run `/plugin install upturn-flow@upturn-flow`. The repository root is both the marketplace and the plugin. Claude discovers the canonical skills in skills/ directly. The optional generated marketplace below has a different name and filters skills by project profile. See [Claude Code marketplace installation](https://code.claude.com/docs/en/plugins/install).
+
 ## Claude private distribution
 
 Install claude-code to generate a self-contained [local marketplace](https://code.claude.com/docs/en/plugin-marketplaces) at .upturn-flow/marketplace. For another trusted client, copy that directory intact and use /plugin marketplace add ./marketplace followed by /plugin install upturn-flow@upturn-private in Claude. Choose local project skills or the plugin to avoid duplicates. Refresh with Claude's own marketplace controls after updating the source. CLI uninstall does not manage personal plugin caches. No marketplace publishing is required.

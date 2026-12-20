@@ -60,3 +60,16 @@ test("loop dependencies reject cycles and missing children", () => {
   loops.get("seo").children = ["missing"];
   assert.throws(() => visit("build", []), /Invalid loop dependency/);
 });
+
+test("Claude marketplace resolves the canonical root plugin and README commands", () => {
+  const load = (path) => JSON.parse(read(home + path));
+  const marketplace = load(".claude-plugin/marketplace.json");
+  const plugin = load(".claude-plugin/plugin.json");
+  const entry = marketplace.plugins.find((item) => item.name === plugin.name);
+  assert.equal(entry.source, "./");
+  assert.equal(plugin.version, load("package.json").version);
+  assert.equal(plugin.repository, "https://github.com/brideo/upturn-flow");
+  const readme = read(home + "README.md");
+  assert.ok(readme.includes("/plugin marketplace add brideo/upturn-flow"));
+  assert.ok(readme.includes(`/plugin install ${plugin.name}@${marketplace.name}`));
+});

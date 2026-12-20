@@ -8,22 +8,26 @@ Use Upturn Flow in Claude Code to rebuild a page, review a change or fix a bug u
 
 ## Start in Claude Code
 
-### Install from a team marketplace
+### Install from GitHub
 
-If your team has shared the generated Upturn Flow marketplace, copy the entire folder into your project as `marketplace/`. Open Claude Code at the project root and run these commands one at a time.
+[brideo/upturn-flow](https://github.com/brideo/upturn-flow) is the Claude Code marketplace. Run these commands one at a time inside Claude Code.
 
 ```text
-/plugin marketplace add ./marketplace
-/plugin install upturn-flow@upturn-private
+/plugin marketplace add brideo/upturn-flow
+/plugin install upturn-flow@upturn-flow
 ```
 
-Open `/plugin` to check that **upturn-flow** is enabled. The plugin includes the skills selected for your team’s stack. You can use them in conversation without installing Node.js or the Upturn Flow CLI.
-
-**Setting this up for the first time?** The GitHub repository does not yet include a marketplace manifest. A maintainer can [generate the marketplace](#generate-a-claude-code-marketplace) once and share it. Claude Code 2.1.353 validated the generated manifests and skills locally. Installation in a live Claude session remains unverified.
+Open `/plugin` to confirm **upturn-flow** is enabled. The plugin includes all 20 specialist skills. You can use them without Node.js, npm or a separate Upturn Flow installation.
 
 ### Try a read-only review
 
-Paste this into Claude Code with your project open.
+With your project open, try a plugin skill directly.
+
+```text
+/upturn-flow:accessibility Review the homepage form labels and keyboard navigation. Report findings without editing files.
+```
+
+Or ask Claude to combine skills in plain language.
 
 > Use the Upturn Flow accessibility and design-system skills to review our homepage. Find the existing button and form components, then check whether the page reuses them. Report each issue with a file location or browser observation. List anything you couldn’t test. Don’t edit files.
 
@@ -71,7 +75,7 @@ Read the [measured report](examples/evidence/report.md), [JSON](examples/evidenc
 
 ## Maintainer setup
 
-This section is for the person preparing the plugin, configuring automated checks or running CI. Team members who already have the marketplace folder can [start in Claude Code](#start-in-claude-code).
+Skip this section if you only need the [Claude Code plugin](#install-from-github). The following setup is for automated checks, CI and custom team installations.
 
 ### Build the local runner
 
@@ -95,7 +99,9 @@ The PATH entry uses the local build without global changes. For a shared install
 
 For a new browser run follow [browser setup](docs/browser.md), then run `npm run demo` in this source directory. Each run uses a new disposable Git project under .demo and prints its report location. Missing prerequisites block the run. The synthetic route skips Lighthouse. The evidence verification command only checks saved measurements.
 
-### Generate a Claude Code marketplace
+### Optional project skills and private marketplace
+
+Use this alternative if you need a stack-specific selection. Avoid installing the same skills twice.
 
 In the same shell, change to the root of the Git project whose stack you want to support. Run `init` only for a new setup. Review the detected profiles in `upturn-flow.yml` before installing.
 
@@ -110,7 +116,7 @@ upturn-flow status
 The installer creates two ways to use the skills.
 
 - **In this project**, Claude Code can discover the skills under `.claude/skills/`. Existing `CLAUDE.md` instructions stay intact. Skip the plugin install here to avoid duplicate skills.
-- **In other projects**, share the complete `.upturn-flow/marketplace/` directory, including hidden files. Recipients can follow the [plugin instructions](#install-from-a-team-marketplace). The generated plugin contains skills and workflow guidance. It does not bundle the validation runner.
+- **In other projects**, share the complete `.upturn-flow/marketplace/` directory, including hidden files. Recipients can follow the [private installation instructions](docs/compatibility.md#claude-private-distribution). The generated plugin contains skills and workflow guidance. It does not bundle the validation runner.
 
 Review the configuration, `.upturn-flow/lock.json`, ignore rules and managed files before committing. To refresh a shared plugin, regenerate and redistribute the marketplace after updating the bundle. Use Claude Code’s plugin controls to update or remove installed copies. See [marketplace details](docs/compatibility.md#claude-private-distribution).
 
