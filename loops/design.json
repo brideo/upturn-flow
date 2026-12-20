@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "design",
+  "skills": [
+    "design-system",
+    "conversion"
+  ],
+  "focus": "Compare component and journey drift at the failing viewport. Restore the approved variant and retest adjacent states.",
+  "children": []
+}

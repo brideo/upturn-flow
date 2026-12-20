@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "redesign-page",
+  "description": "Revise visual hierarchy with approval",
+  "brief": "Obtain approval for design changes. Compare baseline screenshots, preserve identity, tracking, routes and interactions. Require visual sign-off on the final pair.",
+  "page": true,
+  "readonly": false,
+  "baseline": true,
+  "loop": "design",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

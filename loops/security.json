@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "security",
+  "skills": [
+    "security",
+    "webmcp"
+  ],
+  "focus": "Trace the failed trust boundary. Apply least privilege and verify denied and allowed paths.",
+  "children": []
+}

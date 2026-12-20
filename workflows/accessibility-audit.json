@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "accessibility-audit",
+  "description": "Assess inclusive access",
+  "brief": "Record automated findings separately from manual keyboard, reflow, contrast and assistive technology evidence. Map barriers to WCAG criteria without editing.",
+  "page": true,
+  "readonly": true,
+  "baseline": true,
+  "loop": "accessibility",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "validate",
+    "review",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "implement-webmcp",
+  "description": "Expose a safe browser action",
+  "brief": "Confirm a useful action exists before editing. Define its schema and authorisation. Test unsupported browser fallback, invalid input, consent and safe output.",
+  "page": true,
+  "readonly": false,
+  "baseline": true,
+  "loop": "security",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

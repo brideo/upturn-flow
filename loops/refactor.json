@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "refactor",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "focus": "Freeze observable behaviour in characterization tests. Change a single seam and compare results.",
+  "children": []
+}

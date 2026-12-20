@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "review-code",
+  "description": "Review a local change",
+  "brief": "Read the scoped diff and affected callers. Trace invariants and missing regression cases. Rank findings with file and line references. Do not edit.",
+  "page": false,
+  "readonly": true,
+  "baseline": true,
+  "loop": "review",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "validate",
+    "review",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review"
+  ]
+}

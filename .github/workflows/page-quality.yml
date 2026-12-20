@@ -1,0 +1,75 @@
+name: Upturn Flow consumer checks
+on:
+  workflow_call:
+    inputs:
+      suite: {type: string, default: page}
+      config: {type: string, default: upturn-flow.yml}
+      profile: {type: string, default: ''}
+      path: {type: string, default: /}
+      url: {type: string, default: 'http://127.0.0.1:3000'}
+      reviewed: {type: boolean, default: false}
+      archive: {type: boolean, default: false}
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require explicit trust for project commands
+        if: ${{ !inputs.reviewed || github.event_name == 'pull_request_target' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
+        run: exit 2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.2
+      - name: Install pinned consumer dependencies
+        run: |
+          npm ci --ignore-scripts
+          node_modules/.bin/upturn-flow --version
+          npm run --if-present flow:setup
+      - name: Check final checkout
+        id: checks
+        env:
+          UPTURN_LIGHTHOUSE: '1'
+          SUITE: ${{ inputs.suite }}
+          CONFIG: ${{ inputs.config }}
+          PROFILE: ${{ inputs.profile }}
+          ROUTE: ${{ inputs.path }}
+          BASE: ${{ inputs.url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/node_modules/.bin:$PATH"
+          args=(validate --config "$CONFIG" --allow-commands --json)
+          if [[ -n "$PROFILE" ]]; then args+=(--profile "$PROFILE"); fi
+          case "$SUITE" in
+            code|security) args+=(--code) ;;
+            page|seo|accessibility|performance)
+              [[ "$BASE" =~ ^http://127\.0\.0\.1:[0-9]{1,5}$ ]]
+              node_modules/.bin/playwright install --with-deps chromium
+              npm run flow:preview > "$RUNNER_TEMP/preview.log" 2>&1 &
+              preview=$!
+              trap 'kill "$preview" 2>/dev/null || true' EXIT
+              curl --noproxy '*' --max-time 5 --retry 20 --retry-delay 1 --retry-connrefused -sS -o /dev/null "$BASE/"
+              kill -0 "$preview"
+              args+=(--url "$BASE" --path "$ROUTE") ;;
+            *) exit 2 ;;
+          esac
+          node_modules/.bin/upturn-flow "${args[@]}" > "$RUNNER_TEMP/validation.json"
+          git diff --exit-code --quiet HEAD --
+      - name: Record only outcome and revision
+        if: always()
+        env:
+          OUTCOME: ${{ steps.checks.outcome }}
+        run: |
+          printf '{"revision":"%s","validation":"%s"}\n' "$GITHUB_SHA" "$OUTCOME" > "$RUNNER_TEMP/flow-result.json"
+          cat "$RUNNER_TEMP/flow-result.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && inputs.archive
+        with:
+          name: flow-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.suite }}
+          path: ${{ runner.temp }}/flow-result.json
+          retention-days: 7

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "optimise-seo",
+  "description": "Correct search signals",
+  "brief": "Compare HTTP and DOM signals, canonical targets and graph facts. Fix verified template defects while preserving routes and crawler policy.",
+  "page": true,
+  "readonly": false,
+  "baseline": true,
+  "loop": "seo",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

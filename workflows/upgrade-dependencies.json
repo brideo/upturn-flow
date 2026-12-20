@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "upgrade-dependencies",
+  "description": "Update a bounded dependency set",
+  "brief": "Map compatibility and breaking changes for approved packages. Record recovery steps, update manifest and lock together, inspect transitive drift and test consumers. Never publish.",
+  "page": false,
+  "readonly": false,
+  "baseline": true,
+  "loop": "migration",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review"
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "artifacts": {
+    "0.png": "5a80f1d6f5f7881a87714aa2d1b2826e25432cf9246481860c121c0f61d276fe",
+    "1.png": "9a7d30905819d54981828351cb56dbaefb21d70d2fae3c91eb19219a4d5c8291"
+  },
+  "stage": "baseline",
+  "at": "2026-12-20T02:17:13.678Z",
+  "duration_ms": 4445,
+  "hash": "fb0daec0228740525460b78ead2100b8e04e99f8cea5fb6e01ce0fd3f991bcfe",
+  "changed": [],
+  "results": [
+    {
+      "id": "seo-0",
+      "status": "fail",
+      "reason": "Chrome file fixture seo at 390px",
+      "evidence": "0.png",
+      "metrics": {
+        "width": 390,
+        "height": 844,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6
+      }
+    },
+    {
+      "id": "structured-data-0",
+      "status": "fail",
+      "reason": "Chrome file fixture structured-data at 390px",
+      "evidence": "0.png",
+      "metrics": {
+        "width": 390,
+        "height": 844,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6
+      }
+    },
+    {
+      "id": "design-0",
+      "status": "fail",
+      "reason": "Chrome file fixture design at 390px",
+      "evidence": "0.png",
+      "metrics": {
+        "width": 390,
+        "height": 844,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6
+      }
+    },
+    {
+      "id": "accessibility-0",
+      "status": "fail",
+      "reason": "Chrome file fixture accessibility at 390px",
+      "evidence": "0.png",
+      "metrics": {
+        "width": 390,
+        "height": 844,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6
+      }
+    },
+    {
+      "id": "functionality-0",
+      "status": "pass",
+      "reason": "Chrome file fixture functionality at 390px",
+      "evidence": "0.png",
+      "metrics": {
+        "width": 390,
+        "height": 844,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6
+      }
+    },
+    {
+      "id": "seo-1",
+      "status": "fail",
+      "reason": "Chrome file fixture seo at 1440px",
+      "evidence": "1.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6.600000001490116
+      }
+    },
+    {
+      "id": "structured-data-1",
+      "status": "fail",
+      "reason": "Chrome file fixture structured-data at 1440px",
+      "evidence": "1.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6.600000001490116
+      }
+    },
+    {
+      "id": "design-1",
+      "status": "fail",
+      "reason": "Chrome file fixture design at 1440px",
+      "evidence": "1.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6.600000001490116
+      }
+    },
+    {
+      "id": "accessibility-1",
+      "status": "fail",
+      "reason": "Chrome file fixture accessibility at 1440px",
+      "evidence": "1.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6.600000001490116
+      }
+    },
+    {
+      "id": "functionality-1",
+      "status": "pass",
+      "reason": "Chrome file fixture functionality at 1440px",
+      "evidence": "1.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "title": "Workshop planner",
+        "description": "",
+        "canonical": "",
+        "h1": 1,
+        "schema": false,
+        "copy": true,
+        "open": true,
+        "color": "rgb(255, 165, 0)",
+        "overflow": false,
+        "axe": "4.14.1",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical"
+          }
+        ],
+        "loadMs": 6.600000001490116
+      }
+    },
+    {
+      "id": "performance",
+      "status": "not_applicable",
+      "reason": "File fixture, no HTTP Lighthouse or field data"
+    }
+  ],
+  "blocking": [
+    "seo-0",
+    "structured-data-0",
+    "design-0",
+    "accessibility-0",
+    "seo-1",
+    "structured-data-1",
+    "design-1",
+    "accessibility-1"
+  ],
+  "retries": 0
+}

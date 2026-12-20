@@ -1,0 +1,1 @@
+Use the existing --pine and --paper palette and .action primitive. Keep the title, time, venue, planner input and keyboard-operable details disclosure. No submissions or remote resources. Information is local to the page. No agent action required.

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "refactor-code",
+  "description": "Improve structure without behaviour changes",
+  "brief": "Establish characterization tests and public API snapshots. Extract incrementally and compare outputs including errors and side effects.",
+  "page": false,
+  "readonly": false,
+  "baseline": true,
+  "loop": "refactor",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review"
+  ]
+}

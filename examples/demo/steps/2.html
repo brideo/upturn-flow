@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop planner</title>
+<meta name="description" content="Plan your Saturday workshop at Studio 4 and check what to bring.">
+<link rel="canonical" href="http://127.0.0.1/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Workshop planner"}</script>
+<style>
+:root { --pine:#164d3b; --paper:#faf8ee }
+.action { background:var(--pine); color:white; cursor:pointer }
+body { background:var(--paper); color:var(--pine); margin:0; font:1.125rem/1.5 system-ui }
+main { max-width:42rem; margin:8vh auto; padding:1.25rem }
+h1 { font:normal clamp(3rem,8vw,6rem)/1 Georgia; margin:.4em 0 }
+p { border-block:1px solid; padding-block:1rem; margin-bottom:2rem }
+input, button { box-sizing:border-box; display:block; width:100%; font:inherit; padding:.75rem; border:1px solid var(--pine); margin:.4rem 0 1rem }
+</style>
+</head>
+<body>
+<main>
+<h1>Workshop planner</h1>
+<p>Saturday at 10 am · Studio 4</p>
+<input id="note" autocomplete="off">
+<button class="action" aria-expanded="false" aria-controls="details">What to bring</button>
+<div hidden id="details">Bring a notebook and a pencil.</div>
+</main>
+<script>
+const button=document.querySelector('button'), details=document.querySelector('#details')
+button.onclick=()=>{ details.hidden=!details.hidden; button.setAttribute('aria-expanded',String(!details.hidden)) }
+</script>
+</body>
+</html>

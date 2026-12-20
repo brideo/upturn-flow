@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "javascript",
+  "skills": [
+    "javascript"
+  ],
+  "commands": {
+    "js_lint": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "js_tests": [
+      "npm",
+      "test"
+    ],
+    "js_format": [
+      "node_modules/.bin/prettier",
+      "--check",
+      "."
+    ]
+  }
+}

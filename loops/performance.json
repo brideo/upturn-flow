@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "performance",
+  "skills": [
+    "performance"
+  ],
+  "focus": "Isolate the costliest changed request or long task and compare equivalent repeated measurements.",
+  "children": []
+}

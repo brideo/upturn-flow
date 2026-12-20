@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "security-audit",
+  "description": "Review trust boundaries",
+  "brief": "Trace data flows, permissions and dependency changes read-only. Report redacted evidence and defensive mitigations. Avoid probing live systems.",
+  "page": false,
+  "readonly": true,
+  "baseline": true,
+  "loop": "security",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "validate",
+    "review",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review"
+  ]
+}

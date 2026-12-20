@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1/",
+  "fixture": "index.html",
+  "viewports": [{"width":390,"height":844},{"width":1440,"height":900}],
+  "requiredTypes":["WebPage"],
+  "preserve":["Workshop planner","Saturday at 10 am","Studio 4"],
+  "tokens":[{"selector":"button","property":"background-color","value":"rgb(22, 77, 59)"}],
+  "actions":[{"selector":"button","expect":"#details"}]
+}

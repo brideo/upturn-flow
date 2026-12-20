@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "magento",
+  "skills": [
+    "magento"
+  ],
+  "commands": {
+    "magento_style": [
+      "vendor/bin/phpcs",
+      "--standard=Magento2",
+      "app/code"
+    ]
+  }
+}

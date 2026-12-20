@@ -1,0 +1,16 @@
+schema_version: 1
+project:
+  name: storefront
+  profiles: [php, magento, javascript]
+tools: [universal]
+design:
+  components: app/design/frontend
+  instructions: docs/storefront.md
+web:
+  base_url: http://127.0.0.1:8080
+  requiredTypes: [Product]
+quality:
+  commands:
+    style: [vendor/bin/phpcs, --standard=Magento2, app/code]
+    unit: [vendor/bin/phpunit, -c, dev/tests/unit/phpunit.xml.dist]
+    php_static: [vendor/bin/phpstan, analyse, app/code]

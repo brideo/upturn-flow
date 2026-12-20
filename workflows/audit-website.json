@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "audit-website",
+  "description": "Compare an explicit route set",
+  "brief": "Use only the bounded approved route list. Compare titles, canonicals, internal destinations, templates and navigation consistency across pages. Group shared defects without editing.",
+  "page": true,
+  "readonly": true,
+  "baseline": true,
+  "loop": "review",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "validate",
+    "review",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

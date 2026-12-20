@@ -1,0 +1,19 @@
+schema_version: 1
+project:
+  name: studio
+  profiles: [php, laravel, javascript, typescript, react, inertia, tailwind]
+tools: [universal]
+design:
+  components: resources/js/components
+  instructions: docs/design-system.md
+  tokens: resources/css/app.css
+web:
+  base_url: http://127.0.0.1:8000
+quality:
+  commands:
+    php_format: [vendor/bin/pint, --test]
+    php_static: [vendor/bin/phpstan, analyse]
+    php_tests: [php, artisan, test]
+    js_lint: [npm, run, lint:check]
+    js_types: [npm, run, typecheck]
+    build: [npm, run, build]

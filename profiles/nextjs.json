@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "nextjs",
+  "skills": [
+    "nextjs"
+  ],
+  "commands": {
+    "js_build": [
+      "npm",
+      "run",
+      "build"
+    ]
+  }
+}

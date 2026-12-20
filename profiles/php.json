@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "php",
+  "skills": [
+    "php"
+  ],
+  "commands": {
+    "php_static": [
+      "vendor/bin/phpstan",
+      "analyse"
+    ],
+    "php_tests": [
+      "vendor/bin/phpunit"
+    ]
+  }
+}

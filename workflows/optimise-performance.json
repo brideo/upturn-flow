@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "optimise-performance",
+  "description": "Reduce measured rendering costs",
+  "brief": "Rank bottlenecks from the baseline waterfall. Optimise one source at a time while retaining content and tracking. Compare equivalent lab samples.",
+  "page": true,
+  "readonly": false,
+  "baseline": true,
+  "loop": "performance",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

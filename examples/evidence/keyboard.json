@@ -1,0 +1,37 @@
+[
+  {
+    "key": "Tab",
+    "focus": "INPUT",
+    "reminder": "",
+    "expanded": "false",
+    "hidden": true
+  },
+  {
+    "key": "a",
+    "focus": "INPUT",
+    "reminder": "a",
+    "expanded": "false",
+    "hidden": true
+  },
+  {
+    "key": "Tab",
+    "focus": "BUTTON",
+    "reminder": "a",
+    "expanded": "false",
+    "hidden": true
+  },
+  {
+    "key": "Enter",
+    "focus": "BUTTON",
+    "reminder": "a",
+    "expanded": "true",
+    "hidden": false
+  },
+  {
+    "key": "Space",
+    "focus": "BUTTON",
+    "reminder": "a",
+    "expanded": "false",
+    "hidden": true
+  }
+]

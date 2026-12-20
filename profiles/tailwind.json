@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "tailwind",
+  "skills": [
+    "tailwind"
+  ],
+  "commands": {
+    "js_build": [
+      "npm",
+      "run",
+      "build"
+    ]
+  }
+}

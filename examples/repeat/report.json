@@ -1,0 +1,1856 @@
+{
+  "schema_version": 1,
+  "id": "efd6b1e4-c240-449a-b3cb-672cdb74b0b8",
+  "root": "<fixture>",
+  "version": "0.1.0",
+  "bundle": "176150afb136a58f312f59277da8dd957a080008bd659b0e0498ffedbb53efc6",
+  "workflow": "rebuild-page",
+  "mode": "scripted",
+  "tool": "Chrome DevTools fixture",
+  "brief": "",
+  "urls": [
+    "http://127.0.0.1/"
+  ],
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "roles": [
+    "coding-standards",
+    "security",
+    "design-system",
+    "seo",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "config": {
+    "schema_version": 1,
+    "project": {
+      "name": "workshop",
+      "profiles": [
+        "generic"
+      ]
+    },
+    "tools": [
+      "universal"
+    ],
+    "scope": [
+      "index.html"
+    ],
+    "design": {
+      "instructions": "design.md"
+    },
+    "skills": {
+      "enable": []
+    },
+    "web": {
+      "base_url": "http://127.0.0.1/",
+      "paths": [],
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844
+        },
+        {
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "requiredTypes": [
+        "WebPage"
+      ],
+      "preserve": [
+        "Workshop planner",
+        "Saturday at 10 am",
+        "Studio 4"
+      ],
+      "tokens": [
+        {
+          "selector": "button",
+          "property": "background-color",
+          "value": "rgb(22, 77, 59)"
+        }
+      ],
+      "actions": [
+        {
+          "selector": "button",
+          "expect": "#details"
+        }
+      ]
+    },
+    "quality": {
+      "commands": {},
+      "exceptions": [],
+      "lighthouse": {
+        "performance": 95,
+        "runs": 3
+      },
+      "approval": false,
+      "max_score_drop": 5,
+      "required": []
+    },
+    "loops": {
+      "max_iterations": 4,
+      "max_duration_minutes": 45,
+      "max_no_progress_iterations": 2,
+      "max_depth": 2,
+      "timeout_seconds": 120,
+      "max_calls": 64,
+      "review_concurrency": 1,
+      "retries": 1
+    }
+  },
+  "state": "succeeded",
+  "phase": "report",
+  "reason": "Final regression passed",
+  "start": 1797733033659,
+  "deadline": 1797735733659,
+  "calls": 0,
+  "stalled": 0,
+  "files": {
+    ".upturn-flow/.gitignore": "b0f7b9be7eec65a2c1d88a8f1225a973728423e6d6b6b52d3f057c60776d1e3f:33152",
+    ".upturn-flow/lock.json": "176150afb136a58f312f59277da8dd957a080008bd659b0e0498ffedbb53efc6:33188",
+    "design.md": "a4595c873dc5f1bf460ce0b799888cda4366e7a3db883b71f6bf8548e9953c06:33152",
+    "index.html": "9d74f47fbed4e5eda9cd2ad27bfeafd0415c1d689d7aa5f83469b50afe1eb187:33152",
+    "upturn-flow.yml": "2d135b7ec499899793debf659be30e3fbd3a49e6309cdb6325fc9f41c43c3186:33152"
+  },
+  "original": {
+    ".upturn-flow/.gitignore": "b0f7b9be7eec65a2c1d88a8f1225a973728423e6d6b6b52d3f057c60776d1e3f:33152",
+    ".upturn-flow/lock.json": "176150afb136a58f312f59277da8dd957a080008bd659b0e0498ffedbb53efc6:33188",
+    "design.md": "a4595c873dc5f1bf460ce0b799888cda4366e7a3db883b71f6bf8548e9953c06:33152",
+    "index.html": "25134b6b93359e61912a64d1aa1ef0203d237c75217c697bdec88f8b9bcab541:33152",
+    "upturn-flow.yml": "2d135b7ec499899793debf659be30e3fbd3a49e6309cdb6325fc9f41c43c3186:33152"
+  },
+  "rounds": [
+    {
+      "stage": "baseline",
+      "hash": "fb0daec0228740525460b78ead2100b8e04e99f8cea5fb6e01ce0fd3f991bcfe",
+      "at": "2026-12-20T02:17:13.678Z",
+      "duration_ms": 4445,
+      "results": [
+        {
+          "id": "seo-0",
+          "status": "fail",
+          "reason": "Chrome file fixture seo at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6
+          }
+        },
+        {
+          "id": "structured-data-0",
+          "status": "fail",
+          "reason": "Chrome file fixture structured-data at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6
+          }
+        },
+        {
+          "id": "design-0",
+          "status": "fail",
+          "reason": "Chrome file fixture design at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6
+          }
+        },
+        {
+          "id": "accessibility-0",
+          "status": "fail",
+          "reason": "Chrome file fixture accessibility at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6
+          }
+        },
+        {
+          "id": "functionality-0",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6
+          }
+        },
+        {
+          "id": "seo-1",
+          "status": "fail",
+          "reason": "Chrome file fixture seo at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6.600000001490116
+          }
+        },
+        {
+          "id": "structured-data-1",
+          "status": "fail",
+          "reason": "Chrome file fixture structured-data at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6.600000001490116
+          }
+        },
+        {
+          "id": "design-1",
+          "status": "fail",
+          "reason": "Chrome file fixture design at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6.600000001490116
+          }
+        },
+        {
+          "id": "accessibility-1",
+          "status": "fail",
+          "reason": "Chrome file fixture accessibility at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6.600000001490116
+          }
+        },
+        {
+          "id": "functionality-1",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(255, 165, 0)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 6.600000001490116
+          }
+        },
+        {
+          "id": "performance",
+          "status": "not_applicable",
+          "reason": "File fixture, no HTTP Lighthouse or field data"
+        }
+      ],
+      "changed": [],
+      "blocking": [
+        "seo-0",
+        "structured-data-0",
+        "design-0",
+        "accessibility-0",
+        "seo-1",
+        "structured-data-1",
+        "design-1",
+        "accessibility-1"
+      ],
+      "retries": 0,
+      "artifacts": {
+        "0.png": "5a80f1d6f5f7881a87714aa2d1b2826e25432cf9246481860c121c0f61d276fe",
+        "1.png": "9a7d30905819d54981828351cb56dbaefb21d70d2fae3c91eb19219a4d5c8291"
+      }
+    },
+    {
+      "stage": "iterations/001",
+      "hash": "d6f509a7141ccb0b6db02aecd6023d29e4eec0470992557c36ee6e4d94334663",
+      "at": "2026-12-20T02:17:18.170Z",
+      "duration_ms": 9267,
+      "results": [
+        {
+          "id": "seo-0",
+          "status": "fail",
+          "reason": "Chrome file fixture seo at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 9.5
+          }
+        },
+        {
+          "id": "structured-data-0",
+          "status": "fail",
+          "reason": "Chrome file fixture structured-data at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 9.5
+          }
+        },
+        {
+          "id": "design-0",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 9.5
+          }
+        },
+        {
+          "id": "accessibility-0",
+          "status": "fail",
+          "reason": "Chrome file fixture accessibility at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 9.5
+          }
+        },
+        {
+          "id": "functionality-0",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 9.5
+          }
+        },
+        {
+          "id": "seo-1",
+          "status": "fail",
+          "reason": "Chrome file fixture seo at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 14.399999998509884
+          }
+        },
+        {
+          "id": "structured-data-1",
+          "status": "fail",
+          "reason": "Chrome file fixture structured-data at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 14.399999998509884
+          }
+        },
+        {
+          "id": "design-1",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 14.399999998509884
+          }
+        },
+        {
+          "id": "accessibility-1",
+          "status": "fail",
+          "reason": "Chrome file fixture accessibility at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 14.399999998509884
+          }
+        },
+        {
+          "id": "functionality-1",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "",
+            "h1": 1,
+            "schema": false,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 14.399999998509884
+          }
+        },
+        {
+          "id": "performance",
+          "status": "not_applicable",
+          "reason": "File fixture, no HTTP Lighthouse or field data"
+        },
+        {
+          "id": "design-review",
+          "status": "pass",
+          "reason": "Reuse .action and --pine"
+        },
+        {
+          "id": "content-review",
+          "status": "pass",
+          "reason": "Keep time, place and supplies"
+        },
+        {
+          "id": "accessibility-review",
+          "status": "fail",
+          "reason": "Link the planner label and disclosure"
+        },
+        {
+          "id": "privacy-review",
+          "status": "pass",
+          "reason": "No forms, external scripts or reminder persistence"
+        }
+      ],
+      "changed": [
+        "index.html"
+      ],
+      "blocking": [
+        "seo-0",
+        "structured-data-0",
+        "accessibility-0",
+        "seo-1",
+        "structured-data-1",
+        "accessibility-1",
+        "accessibility-review"
+      ],
+      "retries": 0,
+      "artifacts": {
+        "0.png": "36db6f92c3b81161ee2f2f695b070ecef590167de81b2c68843ace9775d74d48",
+        "1.png": "e5d3e892d7e94114d47f7f0c4ecedef0868e792f656575759ae1d4caa0dbec8f"
+      }
+    },
+    {
+      "stage": "iterations/002",
+      "hash": "3a89330e949e2e8f8b78b9372d95b47fab51907145a82fc8dad00c20d59a5536",
+      "at": "2026-12-20T02:17:27.491Z",
+      "duration_ms": 9057,
+      "results": [
+        {
+          "id": "seo-0",
+          "status": "pass",
+          "reason": "Chrome file fixture seo at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 17.299999997019768
+          }
+        },
+        {
+          "id": "structured-data-0",
+          "status": "pass",
+          "reason": "Chrome file fixture structured-data at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 17.299999997019768
+          }
+        },
+        {
+          "id": "design-0",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 17.299999997019768
+          }
+        },
+        {
+          "id": "accessibility-0",
+          "status": "fail",
+          "reason": "Chrome file fixture accessibility at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 17.299999997019768
+          }
+        },
+        {
+          "id": "functionality-0",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 17.299999997019768
+          }
+        },
+        {
+          "id": "seo-1",
+          "status": "pass",
+          "reason": "Chrome file fixture seo at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 15.699999995529652
+          }
+        },
+        {
+          "id": "structured-data-1",
+          "status": "pass",
+          "reason": "Chrome file fixture structured-data at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 15.699999995529652
+          }
+        },
+        {
+          "id": "design-1",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 15.699999995529652
+          }
+        },
+        {
+          "id": "accessibility-1",
+          "status": "fail",
+          "reason": "Chrome file fixture accessibility at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 15.699999995529652
+          }
+        },
+        {
+          "id": "functionality-1",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical"
+              }
+            ],
+            "loadMs": 15.699999995529652
+          }
+        },
+        {
+          "id": "performance",
+          "status": "not_applicable",
+          "reason": "File fixture, no HTTP Lighthouse or field data"
+        },
+        {
+          "id": "design-review",
+          "status": "pass",
+          "reason": "Reuse .action and --pine"
+        },
+        {
+          "id": "content-review",
+          "status": "pass",
+          "reason": "Keep time, place and supplies"
+        },
+        {
+          "id": "accessibility-review",
+          "status": "fail",
+          "reason": "Link the planner label and disclosure"
+        },
+        {
+          "id": "privacy-review",
+          "status": "pass",
+          "reason": "No forms, external scripts or reminder persistence"
+        }
+      ],
+      "changed": [
+        "index.html"
+      ],
+      "blocking": [
+        "accessibility-0",
+        "accessibility-1",
+        "accessibility-review"
+      ],
+      "retries": 0,
+      "artifacts": {
+        "0.png": "36db6f92c3b81161ee2f2f695b070ecef590167de81b2c68843ace9775d74d48",
+        "1.png": "e5d3e892d7e94114d47f7f0c4ecedef0868e792f656575759ae1d4caa0dbec8f"
+      }
+    },
+    {
+      "stage": "iterations/003",
+      "hash": "d9d0fdf516537723e41490713d142c64bc42fbc0695ad8f3f08a9e3a98104d2c",
+      "at": "2026-12-20T02:17:36.601Z",
+      "duration_ms": 9661,
+      "results": [
+        {
+          "id": "seo-0",
+          "status": "pass",
+          "reason": "Chrome file fixture seo at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7.700000002980232
+          }
+        },
+        {
+          "id": "structured-data-0",
+          "status": "pass",
+          "reason": "Chrome file fixture structured-data at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7.700000002980232
+          }
+        },
+        {
+          "id": "design-0",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7.700000002980232
+          }
+        },
+        {
+          "id": "accessibility-0",
+          "status": "pass",
+          "reason": "Chrome file fixture accessibility at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7.700000002980232
+          }
+        },
+        {
+          "id": "functionality-0",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7.700000002980232
+          }
+        },
+        {
+          "id": "seo-1",
+          "status": "pass",
+          "reason": "Chrome file fixture seo at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 12.199999995529652
+          }
+        },
+        {
+          "id": "structured-data-1",
+          "status": "pass",
+          "reason": "Chrome file fixture structured-data at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 12.199999995529652
+          }
+        },
+        {
+          "id": "design-1",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 12.199999995529652
+          }
+        },
+        {
+          "id": "accessibility-1",
+          "status": "pass",
+          "reason": "Chrome file fixture accessibility at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 12.199999995529652
+          }
+        },
+        {
+          "id": "functionality-1",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 12.199999995529652
+          }
+        },
+        {
+          "id": "performance",
+          "status": "not_applicable",
+          "reason": "File fixture, no HTTP Lighthouse or field data"
+        },
+        {
+          "id": "design-review",
+          "status": "pass",
+          "reason": "Reuse .action and --pine"
+        },
+        {
+          "id": "content-review",
+          "status": "pass",
+          "reason": "Keep time, place and supplies"
+        },
+        {
+          "id": "accessibility-review",
+          "status": "pass",
+          "reason": "Link the planner label and disclosure"
+        },
+        {
+          "id": "privacy-review",
+          "status": "pass",
+          "reason": "No forms, external scripts or reminder persistence"
+        }
+      ],
+      "changed": [
+        "index.html"
+      ],
+      "blocking": [],
+      "retries": 0,
+      "artifacts": {
+        "0.png": "896097193c427259b29b75899292b0d0e404f19b62ef0193905ca25fb149f934",
+        "1.png": "687eb563892379be432c02494e5a529e447769406e78ae47dbf64a9d54462a63"
+      }
+    },
+    {
+      "stage": "final",
+      "hash": "d9d0fdf516537723e41490713d142c64bc42fbc0695ad8f3f08a9e3a98104d2c",
+      "at": "2026-12-20T02:17:46.293Z",
+      "duration_ms": 9266,
+      "results": [
+        {
+          "id": "seo-0",
+          "status": "pass",
+          "reason": "Chrome file fixture seo at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 8.100000001490116
+          }
+        },
+        {
+          "id": "structured-data-0",
+          "status": "pass",
+          "reason": "Chrome file fixture structured-data at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 8.100000001490116
+          }
+        },
+        {
+          "id": "design-0",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 8.100000001490116
+          }
+        },
+        {
+          "id": "accessibility-0",
+          "status": "pass",
+          "reason": "Chrome file fixture accessibility at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 8.100000001490116
+          }
+        },
+        {
+          "id": "functionality-0",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 390px",
+          "evidence": "0.png",
+          "metrics": {
+            "width": 390,
+            "height": 844,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 8.100000001490116
+          }
+        },
+        {
+          "id": "seo-1",
+          "status": "pass",
+          "reason": "Chrome file fixture seo at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7
+          }
+        },
+        {
+          "id": "structured-data-1",
+          "status": "pass",
+          "reason": "Chrome file fixture structured-data at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7
+          }
+        },
+        {
+          "id": "design-1",
+          "status": "pass",
+          "reason": "Chrome file fixture design at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7
+          }
+        },
+        {
+          "id": "accessibility-1",
+          "status": "pass",
+          "reason": "Chrome file fixture accessibility at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7
+          }
+        },
+        {
+          "id": "functionality-1",
+          "status": "pass",
+          "reason": "Chrome file fixture functionality at 1440px",
+          "evidence": "1.png",
+          "metrics": {
+            "width": 1440,
+            "height": 900,
+            "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "title": "Workshop planner",
+            "description": "Plan your Saturday workshop at Studio 4 and check what to bring.",
+            "canonical": "http://127.0.0.1/",
+            "h1": 1,
+            "schema": true,
+            "copy": true,
+            "open": true,
+            "color": "rgb(22, 77, 59)",
+            "overflow": false,
+            "axe": "4.14.1",
+            "violations": [],
+            "loadMs": 7
+          }
+        },
+        {
+          "id": "performance",
+          "status": "not_applicable",
+          "reason": "File fixture, no HTTP Lighthouse or field data"
+        }
+      ],
+      "changed": [
+        "index.html"
+      ],
+      "blocking": [],
+      "retries": 0,
+      "artifacts": {
+        "0.png": "896097193c427259b29b75899292b0d0e404f19b62ef0193905ca25fb149f934",
+        "1.png": "687eb563892379be432c02494e5a529e447769406e78ae47dbf64a9d54462a63"
+      }
+    }
+  ],
+  "history": [
+    "2026-12-20T02:17:13.674Z baseline validating Collecting evidence",
+    "2026-12-20T02:17:18.124Z build running Baseline captured",
+    "2026-12-20T02:17:18.157Z validate running Scoped changes detected",
+    "2026-12-20T02:17:18.167Z validate validating Collecting evidence",
+    "2026-12-20T02:17:27.437Z review reviewing Independent evidence required",
+    "2026-12-20T02:17:27.460Z remediate remediating Address verified blockers",
+    "2026-12-20T02:17:27.479Z validate running Scoped changes detected",
+    "2026-12-20T02:17:27.488Z validate validating Collecting evidence",
+    "2026-12-20T02:17:36.548Z review reviewing Independent evidence required",
+    "2026-12-20T02:17:36.567Z remediate remediating Address verified blockers",
+    "2026-12-20T02:17:36.588Z validate running Scoped changes detected",
+    "2026-12-20T02:17:36.599Z validate validating Collecting evidence",
+    "2026-12-20T02:17:46.263Z review reviewing Independent evidence required",
+    "2026-12-20T02:17:46.282Z final running Reviews accepted",
+    "2026-12-20T02:17:46.291Z final validating Collecting evidence",
+    "2026-12-20T02:17:55.560Z report succeeded Final regression passed"
+  ],
+  "challenge": "",
+  "findings": [
+    {
+      "id": "0434ee4ab63879acaa9b4f75f1b7476e777797768b5c72f98df1221364692eca",
+      "category": "seo-0",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/001/results.json",
+      "description": "Chrome file fixture seo at 390px",
+      "standard": "seo-0",
+      "remediation": "Correct seo-0 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 repeated",
+        "iterations/002 resolved",
+        "iterations/002 resolved",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "93c3107576f29a51d740a40ec67aa650b81a3803dfc8dfa8d9d6bfc5db73ad01",
+      "category": "structured-data-0",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/001/results.json",
+      "description": "Chrome file fixture structured-data at 390px",
+      "standard": "structured-data-0",
+      "remediation": "Correct structured-data-0 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 repeated",
+        "iterations/002 resolved",
+        "iterations/002 resolved",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "74c7b3aa3c1a0cdd962bb8812ecad7e34e71dafe7df52dc81351bbfe4198bcde",
+      "category": "design-0",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "baseline/results.json",
+      "description": "Chrome file fixture design at 390px",
+      "standard": "design-0",
+      "remediation": "Correct design-0 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 resolved",
+        "iterations/001 resolved",
+        "iterations/002 resolved",
+        "iterations/002 resolved",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "f5023878ee21c180f4a7c00cb95c30332b026be69fd33f55169da87220c6661d",
+      "category": "accessibility-0",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/002/results.json",
+      "description": "Chrome file fixture accessibility at 390px",
+      "standard": "accessibility-0",
+      "remediation": "Correct accessibility-0 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 repeated",
+        "iterations/002 repeated",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "6b10e070984180442339352c782866b5c0def25ffa6ac633fcd24e6338680790",
+      "category": "seo-1",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/001/results.json",
+      "description": "Chrome file fixture seo at 1440px",
+      "standard": "seo-1",
+      "remediation": "Correct seo-1 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 repeated",
+        "iterations/002 resolved",
+        "iterations/002 resolved",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "8b10e2d6bda00b3acff4dc8476ea4dcfdf035c27ed5eb43b1ccb35afbe4da9cc",
+      "category": "structured-data-1",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/001/results.json",
+      "description": "Chrome file fixture structured-data at 1440px",
+      "standard": "structured-data-1",
+      "remediation": "Correct structured-data-1 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 repeated",
+        "iterations/002 resolved",
+        "iterations/002 resolved",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "2d996b9bb1be3d6285a3735c0db2d509eeeaf8e3320898a4bbf06926c2b660f6",
+      "category": "design-1",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "baseline/results.json",
+      "description": "Chrome file fixture design at 1440px",
+      "standard": "design-1",
+      "remediation": "Correct design-1 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 resolved",
+        "iterations/001 resolved",
+        "iterations/002 resolved",
+        "iterations/002 resolved",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "3a2e0c17c611f71efe661726347bb19621b38ce1dcc50ef75276084a9d17d68a",
+      "category": "accessibility-1",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/002/results.json",
+      "description": "Chrome file fixture accessibility at 1440px",
+      "standard": "accessibility-1",
+      "remediation": "Correct accessibility-1 using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "baseline observed",
+        "iterations/001 repeated",
+        "iterations/002 repeated",
+        "iterations/003 resolved",
+        "iterations/003 resolved",
+        "final resolved"
+      ]
+    },
+    {
+      "id": "b319d80f636be56241fa79ec2dc780494224f0d48fa8e7491e33820c7d065661",
+      "category": "accessibility-review",
+      "severity": "high",
+      "location": "http://127.0.0.1/",
+      "evidence": "iterations/002/results.json",
+      "description": "Link the planner label and disclosure",
+      "standard": "accessibility-review",
+      "remediation": "Correct accessibility-review using linked evidence and repeat the check",
+      "confidence": "observed",
+      "source": "deterministic",
+      "status": "resolved",
+      "history": [
+        "iterations/001 observed",
+        "iterations/002 repeated",
+        "iterations/003 resolved"
+      ]
+    }
+  ],
+  "summaries": [],
+  "environment": {
+    "toolVersion": "unverified",
+    "reviewExecution": "scripted assertions",
+    "node": "v22.23.2",
+    "os": "darwin",
+    "usage": "Tokens unavailable",
+    "discovery": "{\"profiles\":[\"generic\"],\"scripts\":[],\"instructions\":[]}"
+  },
+  "elapsed_ms": 41903,
+  "candidates": 3,
+  "remediations": 2,
+  "open": [],
+  "best_candidate": "iterations/003"
+}

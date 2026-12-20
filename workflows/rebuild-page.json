@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "rebuild-page",
+  "description": "Replace an existing page in place",
+  "brief": "Inventory baseline URLs, visible facts, events, consent, forms and essential tasks. Recompose with approved primitives. Compare both viewports, server metadata and journey outcomes before accepting.",
+  "page": true,
+  "readonly": false,
+  "baseline": true,
+  "loop": "build",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

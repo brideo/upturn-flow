@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "migration",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "focus": "Check compatibility against locked versions and isolate one dependency family. Verify rollback instructions and rerun consumers.",
+  "children": []
+}

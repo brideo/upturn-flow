@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "fix-bug",
+  "description": "Repair a reproduced defect",
+  "brief": "Confirm expected versus observed behaviour. Reproduce with a minimal failing case, isolate the root cause, add regression coverage and check neighbouring paths.",
+  "page": false,
+  "readonly": false,
+  "baseline": true,
+  "loop": "test",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review"
+  ]
+}

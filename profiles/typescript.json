@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "typescript",
+  "skills": [
+    "typescript"
+  ],
+  "commands": {
+    "js_types": [
+      "npm",
+      "run",
+      "typecheck"
+    ]
+  }
+}

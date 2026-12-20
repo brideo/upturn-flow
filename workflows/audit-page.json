@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "audit-page",
+  "description": "Inspect one approved route",
+  "brief": "Report reproducible issues by impact with selectors, screenshots and expected behaviour. Avoid form submission or edits.",
+  "page": true,
+  "readonly": true,
+  "baseline": true,
+  "loop": "review",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "validate",
+    "review",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

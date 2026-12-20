@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "aeo",
+  "skills": [
+    "aeo",
+    "structured-data"
+  ],
+  "focus": "Reconcile entity references with visible facts. Remove unverified claims and reparse the graph.",
+  "children": []
+}

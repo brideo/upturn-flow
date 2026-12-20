@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "build-page",
+  "description": "Create an accessible responsive route",
+  "brief": "Map the brief to existing layouts and tokens. Establish user journeys, approved facts, canonical URL and acceptance assertions before creating the route. Test direct entry and navigation.",
+  "page": true,
+  "readonly": false,
+  "baseline": false,
+  "loop": "build",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing",
+    "design-system",
+    "seo",
+    "structured-data",
+    "aeo",
+    "webmcp",
+    "performance",
+    "accessibility",
+    "conversion"
+  ],
+  "stages": [
+    "discover",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review",
+    "browser"
+  ]
+}

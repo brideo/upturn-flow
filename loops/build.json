@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "build",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "focus": "Prioritise blocking behaviour, security and correctness. Apply one scoped change group and check for new regressions.",
+  "children": [
+    "design",
+    "performance",
+    "seo",
+    "aeo",
+    "accessibility",
+    "security",
+    "review",
+    "test",
+    "refactor",
+    "migration"
+  ]
+}

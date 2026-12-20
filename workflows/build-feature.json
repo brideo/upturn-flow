@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "build-feature",
+  "description": "Implement a testable feature",
+  "brief": "Translate requirements into examples for success, denial and recovery. Trace affected interfaces, plan compatible changes and add regression tests across boundaries.",
+  "page": false,
+  "readonly": false,
+  "baseline": true,
+  "loop": "build",
+  "skills": [
+    "coding-standards",
+    "security",
+    "testing"
+  ],
+  "stages": [
+    "discover",
+    "baseline",
+    "build",
+    "validate",
+    "review",
+    "remediate",
+    "final",
+    "report"
+  ],
+  "gates": [
+    "project",
+    "review"
+  ]
+}

@@ -1,0 +1,16 @@
+schema_version: 1
+project:
+  name: next-site
+  profiles: [javascript, typescript, nextjs, react, tailwind]
+tools: [universal]
+design:
+  components: src/components
+  tokens: src/app/globals.css
+web:
+  base_url: http://127.0.0.1:3000
+quality:
+  commands:
+    lint: [node_modules/.bin/eslint, src]
+    types: [node_modules/.bin/tsc, --noEmit]
+    tests: [npm, run, test:ci]
+    build: [npm, run, build]

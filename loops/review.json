@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "review",
+  "skills": [
+    "coding-standards"
+  ],
+  "focus": "Verify each finding against the exact diff. Resolve duplicates by evidence and escalate ambiguous requirements.",
+  "children": []
+}
