@@ -80,3 +80,104 @@ If you don’t see `/upturn-flow:run`, update the plugin to **0.1.2** or later a
 - [Available workflows](docs/interview.md#workflow-catalogue) and [engineering standards](docs/standards.md)
 - [Other AI coding assistants](docs/compatibility.md)
 - [Developer preview status and limitations](CHECKLIST.md)
+
+## Example workflows
+
+Upturn Flow includes 16 workflows. Audits and reviews only report what they find. The other workflows change files, then fix and retest until the required checks pass or the agreed limit is reached. Automated browser checks and reports need the [runner](docs/runner.md). The specialist skills work in Claude Code without it.
+
+### Rebuild an existing page
+
+Use this when a page needs your current design without losing anything that already works.
+
+```text
+/upturn-flow:run rebuild-page /services
+```
+
+1. **Record the current page.** Claude saves mobile and desktop screenshots and lists what must survive, like the URL, page facts, the contact form, analytics and consent.
+2. **Rebuild it** with your existing buttons, colours and spacing.
+3. **Test it** in a browser at both widths for search information, structured data, accessibility and form behaviour.
+4. **Get a second opinion.** Separate reviewers check design, content, accessibility and privacy.
+5. **Fix and retest** failures, up to your limit.
+6. **Check the final version** again before accepting it.
+
+You get before-and-after screenshots, a result for every check and a list of anything unresolved.
+
+### Audit a set of pages
+
+Use this before changing a site you’ve inherited.
+
+```text
+/upturn-flow:run audit-website /
+```
+
+Claude visits only the pages you approved. It compares titles, canonical URLs, internal links, templates and navigation. Shared problems are grouped, so 40 articles missing a description becomes one template fix. **No files are changed.**
+
+### Fix a bug
+
+Use this when a customer reports that valid discount codes are rejected.
+
+```text
+/upturn-flow:run fix-bug
+```
+
+Claude confirms what should happen and what happens instead. It reproduces the problem with a failing test, finds the cause and fixes it. Then it checks related cases, like expired, empty and multiple codes. The new test stops the bug from quietly returning.
+
+### Speed up a slow page
+
+```text
+/upturn-flow:run optimise-performance /
+```
+
+Claude measures the page and ranks what slows it down. It fixes one cause at a time, like an oversized image or a blocking script, and measures again after each change. Content and tracking stay intact. These are lab measurements, not Google’s data from real visitors.
+
+### Check accessibility
+
+```text
+/upturn-flow:accessibility Review the booking form labels and keyboard navigation. Report findings without editing files.
+```
+
+Automated findings are reported separately from checks a person still needs to do, like testing with a screen reader. Each problem is linked to the relevant WCAG criterion. **No files are changed.**
+
+### Review a pull request
+
+Check out the changes you want reviewed first.
+
+```text
+/upturn-flow:run review-pull-request
+```
+
+Claude inspects the changes locally for compatibility problems, migration risks and missing tests, citing the changed lines. **It never posts comments, merges or edits.**
+
+### Save your own workflow
+
+Save a workflow with your own name, rules and definition of done. For example, to migrate a Magento store to Hyvä, start the interview.
+
+```text
+/upturn-flow:init Migrate the Magento storefront to Hyvä. Follow our design system and preserve SEO, rich results and Core Web Vitals.
+```
+
+| Claude asks | Example answer |
+|---|---|
+| Which part should we migrate first? | One product page. Leave checkout alone. |
+| Which design should we follow? | Our approved theme and its colours and spacing. |
+| What must still work? | The URL, product options, stock, price, add to cart, consent and tracking. |
+| Which checks must pass? | Canonical URLs, product and price data, breadcrumbs, keyboard use and Lighthouse. |
+| When should the work stop? | After four attempts or 45 minutes. A person must sign off. |
+
+After you approve the changes, anyone on the team can run the same workflow with the same rules and the same stopping point.
+
+```text
+/upturn-flow:run migrate-to-hyva
+```
+
+### All workflows
+
+| Type of job | Workflows | Changes files? |
+|---|---|---|
+| Pages | build-page, rebuild-page, redesign-page | Yes |
+| Code | build-feature, fix-bug, refactor-code, upgrade-dependencies | Yes |
+| Improvements | optimise-seo, optimise-performance, implement-webmcp | Yes |
+| Audits | audit-page, audit-website, accessibility-audit, security-audit | No |
+| Reviews | review-code, review-pull-request | No |
+
+Every workflow stops at an agreed limit and never commits, publishes or deploys without your approval. To continue a paused run, use `/upturn-flow:run --resume RUN_ID`.
