@@ -2,9 +2,58 @@
 
 **Define. Build. Validate. Repeat.**
 
-Upturn Flow coordinates software changes in independent Git repositories. A local TypeScript CLI loads portable skills, checks the actual candidate, requests independent reviews and decides whether to stop, fix or run a final regression. It needs no hosted service or model credentials for installation or validation.
+Use Upturn Flow in Claude Code to rebuild a page, review a change or fix a bug using your project’s existing standards. Claude can draw on [20 specialist skills](docs/standards.md) covering design systems, accessibility, SEO, security, testing and more. The same skills work with [other coding assistants](docs/compatibility.md).
 
-**Developer preview 0.1.0.** No release, public licence or production certification. [Verified scope and outstanding work](CHECKLIST.md) · [Product brief](IMPLEMENTATION-BRIEF.md) · [Tool matrix](docs/compatibility.md)
+**Developer preview 0.1.0** · [Example rebuild](#a-measured-rebuild) · [Workflows](#workflow-catalogue) · [Setup for maintainers](#maintainer-setup) · [Verification status](CHECKLIST.md)
+
+## Start in Claude Code
+
+### Install from a team marketplace
+
+If your team has shared the generated Upturn Flow marketplace, copy the entire folder into your project as `marketplace/`. Open Claude Code at the project root and run these commands one at a time.
+
+```text
+/plugin marketplace add ./marketplace
+/plugin install upturn-flow@upturn-private
+```
+
+Open `/plugin` to check that **upturn-flow** is enabled. The plugin includes the skills selected for your team’s stack. You can use them in conversation without installing Node.js or the Upturn Flow CLI.
+
+**Setting this up for the first time?** The GitHub repository does not yet include a marketplace manifest. A maintainer can [generate the marketplace](#generate-a-claude-code-marketplace) once and share it. Claude Code 2.1.353 validated the generated manifests and skills locally. Installation in a live Claude session remains unverified.
+
+### Try a read-only review
+
+Paste this into Claude Code with your project open.
+
+> Use the Upturn Flow accessibility and design-system skills to review our homepage. Find the existing button and form components, then check whether the page reuses them. Report each issue with a file location or browser observation. List anything you couldn’t test. Don’t edit files.
+
+### Rebuild a page with independent checks
+
+For a managed rebuild, first [configure the project and browser checks](#configure-and-run). Then ask Claude Code to coordinate the work.
+
+> Use the Upturn Flow rebuild-page workflow on /services. Capture the existing page at mobile and desktop widths. Preserve the contact form, analytics and URLs. Reuse our design tokens and components. Ask fresh reviewers to check accessibility and SEO. Fix verified failures for up to four iterations, then show me the before-and-after screenshots, final check results and any unresolved issues.
+
+Workflow names such as `rebuild-page` describe tasks you can ask Claude to run. This preview does not register a slash command for each workflow.
+
+| What you want to do | What you need |
+|---|---|
+| Ask Claude for specialist guidance or a source review | The plugin or project-local skills |
+| Enforce iteration limits, record reviews, resume work and produce a verified report | The project’s configured Upturn Flow runner |
+| Check a rendered page and measure lab performance | The runner, a local preview, Playwright, Chromium and Lighthouse |
+
+The runner checks the actual changes independently of Claude’s assessment. A missing required check blocks completion. If you only use the skills, ask Claude to identify which checks it actually ran.
+
+## Workflow catalogue
+
+| Flows | Scope |
+|---|---|
+| build-page, rebuild-page, redesign-page | New page, preserved baseline or approved visual redesign |
+| build-feature, fix-bug, refactor-code, upgrade-dependencies | Implementation and regression tests under project constraints |
+| audit-page, audit-website, accessibility-audit, security-audit | Read-only assessment |
+| review-code, review-pull-request | Local change review. Check out the intended diff first |
+| optimise-seo, optimise-performance, implement-webmcp | Specialist improvement with page regression checks |
+
+All workflows share [20 skills](docs/standards.md), [11 loop definitions](loops/) and common gates. Lab performance cannot establish field CWV. Automated checks cannot certify WCAG, search results, AI citations or conversion improvements.
 
 ## A measured rebuild
 
@@ -20,7 +69,11 @@ The [workshop planner](examples/demo/) starts with an inaccessible field, an off
 
 Read the [measured report](examples/evidence/report.md), [JSON](examples/evidence/report.json), [repeat run](examples/repeat/report.md), [independent evidence review](docs/demo-review.md) and [keyboard trace](examples/evidence/keyboard.json). The recorded execution used a Chrome DevTools file handoff because shell-launched Chromium was blocked. No live model, HTTP preview, Lighthouse, field CWV or manual WCAG approval was involved. The full Playwright route below needs a browser-capable host.
 
-## Install from trusted source
+## Maintainer setup
+
+This section is for the person preparing the plugin, configuring automated checks or running CI. Team members who already have the marketplace folder can [start in Claude Code](#start-in-claude-code).
+
+### Build the local runner
 
 Use Git, Node.js 22.18+ and npm. The verified local environment was macOS with Node 22.23.2 and npm 12.2.3. Clone [brideo/upturn-flow](https://github.com/brideo/upturn-flow) and pin a reviewed commit before distribution. The local smoke test uses a clean source copy and a disposable Git consumer.
 
@@ -42,22 +95,26 @@ The PATH entry uses the local build without global changes. For a shared install
 
 For a new browser run follow [browser setup](docs/browser.md), then run `npm run demo` in this source directory. Each run uses a new disposable Git project under .demo and prints its report location. Missing prerequisites block the run. The synthetic route skips Lighthouse. The evidence verification command only checks saved measurements.
 
-## Initialise a consuming project
+### Generate a Claude Code marketplace
 
-At the root of an existing Git project, in the same shell, run
+In the same shell, change to the root of the Git project whose stack you want to support. Run `init` only for a new setup. Review the detected profiles in `upturn-flow.yml` before installing.
 
 ```sh
 upturn-flow init
 upturn-flow doctor
-upturn-flow list workflows
-upturn-flow list skills
-upturn-flow list tools
-upturn-flow install --tool universal --dry-run
-upturn-flow install --tool universal
+upturn-flow install --tool claude-code --dry-run
+upturn-flow install --tool claude-code
 upturn-flow status
 ```
 
-Init detects profiles, lists command suggestions and creates upturn-flow.yml unless it exists. Review it, .upturn-flow/lock.json, .upturn-flow/.gitignore and managed files before committing them yourself. Run evidence stays local. Existing instructions remain yours. Replace universal with codex, claude-code, cursor, github-copilot, windsurf, gemini-cli, opencode, cline or roo-code. The selection `--tool all` uses only configured tools. Installation never installs the vendor application.
+The installer creates two ways to use the skills.
+
+- **In this project**, Claude Code can discover the skills under `.claude/skills/`. Existing `CLAUDE.md` instructions stay intact. Skip the plugin install here to avoid duplicate skills.
+- **In other projects**, share the complete `.upturn-flow/marketplace/` directory, including hidden files. Recipients can follow the [plugin instructions](#install-from-a-team-marketplace). The generated plugin contains skills and workflow guidance. It does not bundle the validation runner.
+
+Review the configuration, `.upturn-flow/lock.json`, ignore rules and managed files before committing. To refresh a shared plugin, regenerate and redistribute the marketplace after updating the bundle. Use Claude Code’s plugin controls to update or remove installed copies. See [marketplace details](docs/compatibility.md#claude-private-distribution).
+
+For other assistants, run `upturn-flow list tools` and replace `claude-code` with the desired adapter. Use `universal` for Markdown task packs. The selection `--tool all` uses only configured tools.
 
 ## Configure and run
 
@@ -66,7 +123,7 @@ Adapt this example to actual reviewed scripts, paths, design tokens and safe loc
 ```yaml
 schema_version: 1
 project: {name: workshop, profiles: [javascript]}
-tools: [universal, codex]
+tools: [claude-code]
 scope: [src/index.html, src/site.css]
 design:
   instructions: docs/design-system.md
@@ -107,25 +164,13 @@ These are independent examples. Finish one run before starting another on the sa
 **Headless mode** is opt-in. In a disposable trusted worktree with a separately authenticated supported client, try the following live evaluation after reviewing its permissions and the project configuration.
 
 ```sh
-upturn-flow run rebuild-page --tool codex --mode cli --path / \
+upturn-flow run rebuild-page --tool claude-code --mode cli --path / \
   --max-iterations 5 --allow-provider --allow-commands
 ```
 
-Claude Code uses `--tool claude-code`. Supply both authorisations again when resuming headless work. The framework starts separate processes for specialist reviews. Live provider sessions remain unverified. Other tools use assisted execution. See [compatibility and private Claude marketplace](docs/compatibility.md).
+For Codex, substitute `--tool codex`. Supply both authorisations again when resuming headless work. The framework starts separate processes for specialist reviews. Live provider sessions remain unverified. Other tools use assisted execution. See [compatibility and private Claude marketplace](docs/compatibility.md).
 
-## Workflow catalogue
-
-| Flows | Scope |
-|---|---|
-| build-page, rebuild-page, redesign-page | New page, preserved baseline or approved visual redesign |
-| build-feature, fix-bug, refactor-code, upgrade-dependencies | Implementation and regression tests under project constraints |
-| audit-page, audit-website, accessibility-audit, security-audit | Read-only assessment |
-| review-code, review-pull-request | Local change review. Check out the intended diff first |
-| optimise-seo, optimise-performance, implement-webmcp | Specialist improvement with page regression checks |
-
-All workflows share [20 skills](docs/standards.md), [11 loop definitions](loops/) and common gates. Lab performance cannot establish field CWV. Automated checks cannot certify WCAG, search results, AI citations or conversion improvements.
-
-## Updates, recovery and removal
+## Runner updates, recovery and removal
 
 Use the independently verified CLI matching the desired version. These commands exercise the current version. Substitute the reviewed target version during an upgrade or rollback.
 
@@ -151,4 +196,4 @@ External changes, a stale lockfile or altered evidence can invalidate a run. Pre
 
 ## Further reading
 
-[Architecture](ARCHITECTURE.md) · [Configuration, checkpoints and authoring](docs/operations.md) · [CI and stack examples](docs/ci.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Product brief](IMPLEMENTATION-BRIEF.md) · [Architecture](ARCHITECTURE.md) · [Configuration, checkpoints and authoring](docs/operations.md) · [CI and stack examples](docs/ci.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
