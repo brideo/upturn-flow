@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 • developer preview, unreleased
+
+Added `/upturn-flow:run` for guided selection, named project flows and resuming native Claude Code runs.
+
 ## 0.1.1 • developer preview, unreleased
 
 Added the Claude Code project interview, reusable named project flows, draft blocking and a read-only runner setup preview. Repeated initialisation preserves existing project settings.

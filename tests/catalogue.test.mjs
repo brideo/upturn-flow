@@ -11,9 +11,10 @@ test("every canonical skill is discoverable, indexed and independently reviewabl
     ),
   );
   const index = read(home + "docs/standards.md");
-  // The user-invoked setup skill is never part of an execution plan.
+  // Manual entry points must never be included in worker prompts.
   assert(!references.has("init"));
-  assert.deepEqual(new Set(skills), new Set([...references, "init"]));
+  assert(!references.has("run"));
+  assert.deepEqual(new Set(skills), new Set([...references, "init", "run"]));
   for (const id of skills) {
     const source = read(home + "skills/" + id + "/SKILL.md");
     const [prefix, front, body] = source.split(/^---$/m);

@@ -154,3 +154,45 @@ test("local presets cannot weaken the shared plan or override built-ins", (t) =>
   assert.match(cli(2, "init").error, /reserved/);
   assert(!existsSync(join(cwd, "upturn-flow.yml")));
 });
+
+test("run skill starts a saved native job and resumes the same review", (t) => {
+  const skill = read("skills/run/SKILL.md");
+  const meta = parse(skill.split("---")[1]);
+  assert.equal(meta.name, "run");
+  assert.equal(meta["disable-model-invocation"], true);
+  const { cwd, cli, put } = repo(t);
+  mkdirSync(join(cwd, ".upturn-flow/flows"), { recursive: true });
+  put(".upturn-flow/flows/check-theme.json", {
+    schema_version: 1,
+    workflow: "review-code",
+    brief: "Review the existing storefront.",
+    criteria: ["Check theme dependency declarations"],
+    pending: [],
+  });
+  put("upturn-flow.yml", {
+    ...parse(config),
+    quality: { commands: { tests: [process.execPath, "-e", "process.exit(0)"] } },
+  });
+  cli(0, "init");
+  const command = skill.match(/^upturn-flow run NAME (.+)$/m)[1];
+  const r = cli(2, "run", "check-theme", ...command.split(" ").filter(x=>x!=="--json"));
+  assert.equal(r.mode, "native");
+  assert.equal(r.tool, "claude-code");
+  assert.equal(r.state, "awaiting_input");
+  assert.equal(r.phase, "review");
+  const pack = ".upturn-flow/runs/" + r.id + "/task-packs/" + r.challenge;
+  assert.match(read(join(cwd, pack + ".md")), /Check theme dependency declarations/);
+  put(pack + ".json", {
+    schema_version: 1,
+    challenge: r.challenge,
+    summary: "Controlled test only",
+    reviews: r.roles.map(role => ({
+      role, reviewer: "fixture-" + role, context: "manual", status: "pass",
+      reason: "Synthetic review for protocol test", evidence: "composer.json line 1",
+    })),
+  });
+  const done = cli(0, "resume", r.id, "--allow-commands");
+  assert.equal(done.id, r.id);
+  assert.equal(done.state, "succeeded");
+  assert.equal(cli(0, "report", r.id).rounds.at(-1).stage, "final");
+});

@@ -373,8 +373,8 @@ export function resolveConfig(file: string, override?: string) {
   for (const p of cfg.project.profiles)
     if (!c.profiles.has(p)) throw Error("Unknown profile " + p);
   for (const s of cfg.skills.enable)
-    if (s === "init" || !c.skills.includes(s))
-      throw Error("Unknown or setup-only skill " + s);
+    if (s === "init" || s === "run" || !c.skills.includes(s))
+      throw Error("Unknown or invocation-only skill " + s);
   for (const key of Object.keys(cfg.quality.commands))
     if (/^(review-|required-|project$|approval$|secret-scan$)/.test(key))
       throw Error("Reserved command name " + key);

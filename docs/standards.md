@@ -4,6 +4,7 @@ Reviewed 2026-12-20. Apply the installed stack version and local constraints. Se
 
 | Skill | Required review evidence | Source |
 |---|---|---|
+| [run](../skills/run/SKILL.md) | Carry one run ID through independent reviews and report the actual terminal state. | [Reference](https://code.claude.com/docs/en/skills) |
 | [init](../skills/init/SKILL.md) | Review project discovery, interview answers, scoped preset, diff, and remaining blockers before execution. | [Reference](https://code.claude.com/docs/en/skills) |
 | [design-system](../skills/design-system/SKILL.md) | Attach paired screenshots and map selectors to component paths and computed token values. | [Reference](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) |
 | [seo](../skills/seo/SKILL.md) | Record route, redirect chain, HTML versus DOM values and broken link targets. | [Reference](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) |
