@@ -119,8 +119,8 @@ For Codex, substitute `--tool codex`. Supply both authorisations again when resu
 Use the independently verified CLI matching the desired version. These commands exercise the current version. Substitute the reviewed target version during an upgrade or rollback.
 
 ```sh
-upturn-flow update --version v0.1.3 --dry-run
-upturn-flow update --version v0.1.3
+upturn-flow update --version v0.1.4 --dry-run
+upturn-flow update --version v0.1.4
 upturn-flow status
 upturn-flow uninstall --dry-run
 upturn-flow uninstall

@@ -6,12 +6,12 @@ Use this before a website exists, or before replacing one. It works like a first
 /upturn-flow:discovery A booking website for my dog grooming business
 ```
 
-Add `--quick` for the eight core questions, or `--dry-run` to see the result without saving anything. You don't need Node.js, the runner or a Git repository. Run it from the folder where the documents should live.
+Add `--quick` for the 15 core questions, or `--dry-run` to see the result without saving anything. You don't need Node.js, the runner or a Git repository. Run it from the folder where the documents should live.
 
 ## What happens
 
-1. **Interview.** Claude asks one question at a time about your business, customers, money, market, site and team. Say "I don't know" whenever you need to. You can go back, skip, pause or cancel.
-2. **Research.** With your agreement, Claude looks at three to five alternatives your customers might choose and records its sources.
+1. **Interview.** You get about 25 short questions about your business, customers, money, market, site and team. Each one offers choices written for your business, and you can always type your own answer. Pick "Not sure" or say you don't know whenever you need to. You can go back, skip, pause or cancel.
+2. **Competitor research.** Once the interview ends, Claude suggests competitors and you can swap or add some. It studies three to five websites as a customer would, including strong ones outside your area when local sites are thin, then asks which opportunities you want to pursue.
 3. **Strategy.** Claude works out your break-even point, positioning, route to customers and smallest useful first version. It recommends **build**, **build smaller**, **test first** or **do not build yet**.
 4. **Documents.** A separate reviewer checks the drafts where your assistant supports it. You review the proposed files before they're saved.
 5. **Project tracker.** You can create a project, link an existing one or keep everything in docs.
@@ -22,10 +22,23 @@ Add `--quick` for the eight core questions, or `--dry-run` to see the result wit
 |---|---|
 | `brief.md` | What are we building, for whom and why? |
 | `commercial-case.md` | How many customers cover the cost, and which guess matters most? |
-| `research.md` | What else could customers choose, and where is the gap? |
+| `competitors.md` | What do competitor sites look like and offer, and what should we match, do better or leave out? |
+| `research.md` | What else do customers do instead, and how do they search? |
 | `roadmap.md` | What should we test, build and do next? |
 
 These files contain commercial information. Choose another location if your repository is public or its docs folder is published.
+
+## Use the competitor review later
+
+`competitors.md` is written for whoever designs and builds the site. It compares features side by side, notes design patterns with links and records what you chose and rejected. Backlog items in `roadmap.md` refer to it, and `/upturn-flow:init` reads it when you start building.
+
+Run or refresh just this part at any time:
+
+```text
+/upturn-flow:discovery --competitors
+```
+
+Claude needs a browser tool, such as Claude in Chrome, to judge how a site looks or works on mobile. Without one it can still review text, features and structure, and marks the visual parts as not seen.
 
 ## Project trackers
 
@@ -37,6 +50,6 @@ A consultation is a conversation. [Claude Code subagents](https://code.claude.co
 
 ## Then build it
 
-When you're ready, run `/upturn-flow:init` in the project's Git repository. It reads your brief, so you don't repeat yourself.
+When you're ready, run `/upturn-flow:init` in the project's Git repository. It reads your brief and competitor review, so you don't repeat yourself.
 
 Forecasts are arithmetic on your assumptions, not predictions. The method draws on [GOV.UK discovery guidance](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works), [Nielsen Norman Group on stakeholder interviews](https://www.nngroup.com/articles/stakeholder-interviews/) and [discovery](https://www.nngroup.com/articles/discovery-phase/), and [Product Talk on finding the need behind a request](https://www.producttalk.org/opportunity-solution-trees/).

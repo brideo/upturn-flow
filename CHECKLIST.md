@@ -59,6 +59,14 @@ Local verification on 2026-12-20, macOS, Node 22.23.2, npm 12.2.3. The checkboxe
 - [x] Test Magento and Hyvä discovery with synthetic manifests, read-only previews, idempotence, pending decisions, invalid overrides and saved task criteria in tests/interview.test.mjs.
 - [ ] Exercise the conversation with a live Claude Code session. Confirm the user can cancel without edits, revise answers, approve the final diff and resume an incomplete interview from a saved draft.
 
+## 0.1.4 • Clearer interview and competitor review
+
+- [x] Give every interview question one ask and two to four options. Check labels, option counts and advertised totals in tests/discovery.test.mjs.
+- [x] Drive the AskUserQuestion menus in live Claude Code sessions with a fictional client, using automated answers. Quick interview and --competitors dry runs saved nothing in the project.
+- [x] Review independently and correct conversion rate, band arithmetic, follow-up rules, competitor selection and draft approval.
+- [ ] Review competitor sites with a browser tool to confirm visual and mobile notes.
+- [x] Refresh one site in a saved competitors.md after approval. All IDs and client decisions survived and no other site changed.
+
 ## 0.1.3 • Website discovery
 
 - [x] Choose a skill over an agent. Claude Code documentation withholds AskUserQuestion from subagents. Separate contexts are used only for research and review.

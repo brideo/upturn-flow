@@ -39,4 +39,6 @@ The 0.1.1 local marketplace installed in an isolated Claude Code configuration w
 
 The 0.1.2 plugin adds `/upturn-flow:run`. An isolated local install loaded 22 skills. A controlled test ran the documented native command with a saved workflow, supplied synthetic review responses and verified final validation on the same run ID. Live Claude reasoning and the GitHub download remain unverified. For existing 0.1.1 runner projects, review the bundle update to 0.1.2 before running.
 
-The 0.1.3 plugin adds `/upturn-flow:discovery`. On 2026-12-23, Claude Code 2.1.356 validated the plugin with 23 skills and ran simulated consultations in print mode with fictional clients and no tracker connected. Interactive question menus and writes to a live tracker remain unverified.
+The 0.1.3 plugin adds `/upturn-flow:discovery`. On 2026-12-23, Claude Code 2.1.356 validated the plugin with 23 skills and ran simulated consultations in print mode with fictional clients and no tracker connected. Writes to a live tracker remain unverified.
+
+The 0.1.4 plugin asks every discovery question through option menus and adds a competitor design and feature review. On 2026-12-23, automated answers drove those menus in live Claude Code dry runs with a fictional client. The menus were not checked by a person in the terminal, and competitor pages were read as text only, so visual and mobile notes remain unverified.

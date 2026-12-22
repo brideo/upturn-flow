@@ -38,11 +38,11 @@ Not sure what to build, or whether it will pay for itself? Run this in your proj
 /upturn-flow:discovery A booking website for my dog grooming business
 ```
 
-Claude acts as an agency strategist. It asks one question at a time about your business, customers, money, competitors and how people will find you. It then researches the alternatives, works out how many customers you need to break even and recommends whether to **build, build smaller, test first or wait**.
+Claude acts as an agency strategist. It asks short questions about your business, customers and money, with choices to pick from. It then studies your competitors' websites, works out how many customers you need to break even and recommends whether to **build, build smaller, test first or wait**.
 
-After you approve, it saves a brief, commercial case, competitor research and roadmap in `docs/discovery/`. You can also create or link a project in Jira, Linear, Asana or another tracker connected to Claude. [See how the consultation works](docs/discovery.md).
+After you approve, it saves a brief, commercial case, market research, roadmap and a competitor design and feature review in `docs/discovery/`. Refresh the review later with `/upturn-flow:discovery --competitors`. You can also create or link a project in Jira, Linear, Asana or another tracker connected to Claude. [See how the consultation works](docs/discovery.md).
 
-If you don’t see `/upturn-flow:discovery`, update the plugin to **0.1.3** or later and restart Claude Code.
+If you don’t see `/upturn-flow:discovery`, update the plugin to **0.1.4** or later and restart Claude Code.
 
 ## Start in Claude Code
 

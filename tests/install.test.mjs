@@ -49,7 +49,7 @@ test("dry run, all tools, update and uninstall in dirty repo", (t) => {
   );
   assert.deepEqual(run("install").changes, []);
   assert.throws(() => run("update", { version: "v9.0.0" }), /matching/);
-  assert.deepEqual(run("update", { version: "v0.1.3" }).changes, []);
+  assert.deepEqual(run("update", { version: "v0.1.4" }).changes, []);
   const file = ".cursor/rules/upturn-flow.mdc",
     original = read(file);
   writeFileSync(file, "Edited");
@@ -118,7 +118,7 @@ test("upgrade and roll back against an isolated synthetic bundle", async (t) => 
   assert.equal(read(path), current);
   upgraded.lifecycle("update", config, { version: "v0.2.0" });
   assert.match(read(path), /Synthetic upgrade test/);
-  run("update", { version: "v0.1.3" });
+  run("update", { version: "v0.1.4" });
   assert.equal(read(path), current);
 });
 

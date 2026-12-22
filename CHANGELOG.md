@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 • developer preview, unreleased
+
+Every discovery question now asks one thing and offers choices written for the client's business. After the interview, discovery reviews competitor websites and saves `competitors.md`, a design and feature reference that setup can reuse. Added `--competitors` to run or refresh that review alone.
+
 ## 0.1.3 • developer preview, unreleased
 
 Added `/upturn-flow:discovery`, a website consultation that interviews the client, reviews competitors, tests the commercial case and saves a brief, business case, research and roadmap. It can create or link a project in a connected tracker after separate approval. Setup now reuses a saved discovery brief.

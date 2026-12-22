@@ -17,7 +17,8 @@ const skill = read("SKILL.md");
 
 test("discovery links resolve and separate document and tracker approval", () => {
   const links = [...skill.matchAll(/\]\((references\/[^)]+)\)/g)].map((m) => m[1]);
-  assert.deepEqual(links.sort(), [
+  assert.deepEqual([...new Set(links)].sort(), [
+    "references/competitors.md",
     "references/deliverables.md",
     "references/interview.md",
     "references/trackers.md",
@@ -34,15 +35,51 @@ test("discovery links resolve and separate document and tracker approval", () =>
   const review = skill.indexOf("complete the independent review below");
   assert(review > 0 && review < skill.indexOf("Save these documents"));
   const documents = read("references/deliverables.md");
-  for (const name of ["brief", "commercial-case", "research", "roadmap"])
+  for (const name of ["brief", "commercial-case", "research", "competitors", "roadmap"])
     assert(documents.includes("### " + name + ".md"), name);
 });
 
 test("advertised question counts match the guide", () => {
   const questions = read("references/interview.md").match(/^\d+\. .+$/gm);
   const core = questions.filter((q) => q.includes("**Core.**"));
-  assert(skill.includes(`about ${questions.length} questions`));
+  assert(skill.includes(`about ${questions.length} short questions`));
   assert(skill.includes(`quick one about ${core.length}`));
+});
+
+test("every question asks one thing and fits an option menu", () => {
+  const blocks = read("references/interview.md")
+    .split("## Questions")[1]
+    .split("## Reading")[0]
+    .split(/^(?=\d+\. )/m)
+    .slice(1);
+  assert(blocks.length > 20);
+  const labels = new Set();
+  for (const block of blocks) {
+    const [title] = block.split("\n");
+    const label = title.match(/`([^`]+)`/)?.[1];
+    assert(label && label.length <= 12, title);
+    assert(!labels.has(label), title);
+    labels.add(label);
+    assert.equal(title.match(/\?/g)?.length, 1, title);
+    const options = block.match(/^ +- Options: (.+)$/m)?.[1];
+    assert(options, title);
+    const tailored = /^(Suggest|Three|Four) /.test(options);
+    const count = options.split(" | ").length;
+    assert(tailored || (count >= 2 && count <= 4), title);
+    assert(!/\bOther\b/.test(options), title);
+  }
+});
+
+test("competitor review follows the interview and reaches project setup", () => {
+  const at = (text) => {
+    assert(skill.includes(text), text);
+    return skill.indexOf(text);
+  };
+  assert(at("## 2. Interview") < at("## 3. Research competitors"));
+  assert(at("## 3. Research competitors") < at("## 5. Document"));
+  assert(skill.includes("--competitors"));
+  assert(read("references/competitors.md").includes("**not seen**"));
+  assert(readFileSync("skills/init/SKILL.md", "utf8").includes("competitors.md"));
 });
 
 test("commercial worked examples follow the documented model", () => {

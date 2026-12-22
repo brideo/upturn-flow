@@ -4,6 +4,10 @@
 
 Use the client's numbers. Label every input confirmed, estimate, benchmark or unknown. A benchmark needs a source link and date, and must be described as somebody else's result. If an essential input is unknown, show the formula and what to find out. Do not produce a figure.
 
+Interview answers often arrive as bands. Treat them as estimates and show the band beside the figure used. Use the middle of each band for the main calculation. For break-even, also show a range. The cautious result uses the lowest income and highest cost, and the favourable one the reverse. Ask for a rough number instead of guessing a limit for "over" or "under". Budget is a ceiling, so describe a build cost taken from it as "if you spend the full budget" until there is a quote.
+
+Conversion rate is visits that become enquiries or orders **on the site**. For a new site it is unknown unless the client accepts a sourced benchmark.
+
 **Break-even** needs the fewest assumptions, so calculate it first.
 
 ```text
@@ -42,12 +46,12 @@ gain in month n             = active customers × purchases per year ÷ 12 × pr
 - Running cost includes hosting, licences, maintenance, content and marketing.
 - For a replacement site count only the improvement over today, never existing sales.
 - For direct sales online use a close rate of 100%. Count first-time buyers as customers, or count all orders and set purchases to 1. Never do both.
-- Cap sales at what the client can deliver. A full diary cannot earn more.
+- Cap sales at what the client can deliver. A full diary cannot earn more. If capacity is unknown, say so beside the result.
 - Reduce active customers when the client knows some leave.
 - Round break-even targets up. Keep decimals in scenarios until the final display.
 - If profit per sale is zero or below, no volume breaks even. If the monthly gain never turns positive, it never pays back. Say so plainly.
 - New sites rarely reach steady traffic at once. State the assumed ramp-up and how it delays payback.
-- Vary the least certain input across low, expected and high. Name the one that changes the answer most.
+- Vary only the least certain input across low, expected and high, and hold the others steady. Name the one that changes the answer most.
 - Include taxes, financing and the client's own time only when they supply them, and say when they are excluded.
 
 Worked examples with invented figures. Never reuse them as benchmarks.
@@ -75,7 +79,7 @@ Then ask the plain question. For the first example, "You would need 26 extra cus
 
 ## Documents
 
-Save four files in `docs/discovery/`. Write for a business owner who missed the conversation. Lead with the answer, keep sentences short and omit empty sections. Name people by role unless the client agrees to use their names. Mark uncertain statements inline, for example "(estimate)".
+Save five files in `docs/discovery/`. Write for a business owner who missed the conversation. Lead with the answer, keep sentences short and omit empty sections. Name people by role unless the client agrees to use their names. Mark uncertain statements inline, for example "(estimate)".
 
 ### brief.md
 
@@ -89,7 +93,7 @@ One or two pages that a designer, developer or investor could act on.
 6. Positioning and the proof available
 7. First version. A table of page or feature, customer need, business goal and evidence
 8. Later, and not now
-9. Look, tone and brand rules, with what to avoid
+9. Look, tone and brand rules, with what to avoid and a link to `competitors.md`
 10. Constraints, budget, timeline, decision maker and content owner
 
 ### commercial-case.md
@@ -98,13 +102,17 @@ Inputs with labels and sources, break-even, scenarios with working or the inputs
 
 ### research.md
 
-Alternatives reviewed with source URLs and dates checked, patterns, gaps the client could own, search language, and what could not be verified. Keep observation separate from interpretation.
+The market beyond competitor websites. Cover what else customers do instead, visible price ranges, how they search for and describe the problem, and what could not be verified. Give source URLs and dates checked. Keep observation separate from interpretation, and link to `competitors.md` instead of repeating it.
+
+### competitors.md
+
+The design and feature reference. Follow the outline in [the competitor guide](competitors.md). It must make sense to a designer who has read nothing else.
 
 ### roadmap.md
 
 1. Assumptions ranked by risk, each with the cheapest test, owner and result that would change the plan
 2. Phases, covering validation, first version and growth. Launch is not the last phase
-3. Backlog. Each item has a stable ID such as D-01, a title, the customer outcome, acceptance criteria, priority and dependencies
+3. Backlog. Each item has a stable ID such as D-01, a title, the customer outcome, acceptance criteria, priority, dependencies and any related F or P IDs from `competitors.md`
 4. Open questions with owners
 5. Tracker links, if created
 
