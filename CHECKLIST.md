@@ -58,3 +58,12 @@ Local verification on 2026-12-20, macOS, Node 22.23.2, npm 12.2.3. The checkboxe
 - [x] Validate and install the root marketplace in a disposable Claude Code configuration. Confirm discovery of the manual setup skill and its reference.
 - [x] Test Magento and Hyvä discovery with synthetic manifests, read-only previews, idempotence, pending decisions, invalid overrides and saved task criteria in tests/interview.test.mjs.
 - [ ] Exercise the conversation with a live Claude Code session. Confirm the user can cancel without edits, revise answers, approve the final diff and resume an incomplete interview from a saved draft.
+
+## 0.1.3 • Website discovery
+
+- [x] Choose a skill over an agent. Claude Code documentation withholds AskUserQuestion from subagents. Separate contexts are used only for research and review.
+- [x] Check references, approval order, manual-only invocation and both commercial worked examples in tests/discovery.test.mjs. Repeat the clean packaging exercise.
+- [x] Simulate consultations with Claude Code 2.1.356 in print mode. A dry run with an unknown margin saved nothing and gave no profit forecast. A full run researched alternatives, reviewed its drafts, saved four documents after approval and reported that Linear was not connected.
+- [x] Review independently and correct repeat-purchase payback, missing quick-interview inputs, review order and tracker link recovery.
+- [ ] Exercise the interactive question interface, pause and resume from a saved draft, and an alternative save location.
+- [ ] Create and link projects in live Jira, Linear and Asana workspaces, including refused permissions, partial failure and a repeated run.

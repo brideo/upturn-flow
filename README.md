@@ -30,6 +30,20 @@ Imagine a site with a homepage, a directory, hundreds of articles and a contact 
 
 In that scripted Chrome demo, the first two attempts failed. The third fixed the remaining missing form label and passed a fresh round of checks.
 
+## Planning a new website? Start with a consultation
+
+Not sure what to build, or whether it will pay for itself? Run this in your project folder, even an empty one. [Install the plugin](#start-in-claude-code) first.
+
+```text
+/upturn-flow:discovery A booking website for my dog grooming business
+```
+
+Claude acts as an agency strategist. It asks one question at a time about your business, customers, money, competitors and how people will find you. It then researches the alternatives, works out how many customers you need to break even and recommends whether to **build, build smaller, test first or wait**.
+
+After you approve, it saves a brief, commercial case, competitor research and roadmap in `docs/discovery/`. You can also create or link a project in Jira, Linear, Asana or another tracker connected to Claude. [See how the consultation works](docs/discovery.md).
+
+If you don’t see `/upturn-flow:discovery`, update the plugin to **0.1.3** or later and restart Claude Code.
+
 ## Start in Claude Code
 
 Install the plugin once. Run these commands one at a time in Claude Code.
@@ -51,7 +65,15 @@ Try asking Claude to plan the rebuild first.
 
 > Review this site and group the pages by shared layout. Suggest which pages we should test for each layout and what could break. Show me the plan before changing any files.
 
-The **plugin** handles the interview and provides specialist guidance without Node.js. For **automated browser tests, enforced limits and reports**, [set up the runner](docs/runner.md) and [browser tools](docs/browser.md).
+### Do I need Node.js or npm?
+
+| What you want to use | What you need |
+|---|---|
+| Website consultation, project interview and specialist skills | Just the plugin. Claude Code installs it from GitHub. |
+| `/upturn-flow:run`, with enforced limits and reports | Node.js and npm to [set up the runner](docs/runner.md) |
+| Automated browser tests | The runner and [browser tools](docs/browser.md) |
+
+Upturn Flow isn’t published on npm. The `package.json` file is there to build and test the runner.
 
 ## Run a workflow inside Claude Code
 
@@ -76,6 +98,7 @@ If you don’t see `/upturn-flow:run`, update the plugin to **0.1.2** or later a
 
 ## Learn more
 
+- [Website consultation](docs/discovery.md)
 - [Project interview and example answers](docs/interview.md)
 - [Available workflows](docs/interview.md#workflow-catalogue) and [engineering standards](docs/standards.md)
 - [Other AI coding assistants](docs/compatibility.md)

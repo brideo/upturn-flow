@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parse } from "yaml";
-import { catalogs, read, home } from "../dist/core/contracts.js";
+import { catalogs, manualSkills, read, home } from "../dist/core/contracts.js";
 
 test("every canonical skill is discoverable, indexed and independently reviewable", () => {
   const { skills, profiles, flows, loops } = catalogs();
@@ -12,9 +12,12 @@ test("every canonical skill is discoverable, indexed and independently reviewabl
   );
   const index = read(home + "docs/standards.md");
   // Manual entry points must never be included in worker prompts.
-  assert(!references.has("init"));
-  assert(!references.has("run"));
-  assert.deepEqual(new Set(skills), new Set([...references, "init", "run"]));
+  for (const id of manualSkills) {
+    assert(!references.has(id));
+    const front = read(home + "skills/" + id + "/SKILL.md").split(/^---$/m)[1];
+    assert.equal(parse(front)["disable-model-invocation"], true, id);
+  }
+  assert.deepEqual(new Set(skills), new Set([...references, ...manualSkills]));
   for (const id of skills) {
     const source = read(home + "skills/" + id + "/SKILL.md");
     const [prefix, front, body] = source.split(/^---$/m);

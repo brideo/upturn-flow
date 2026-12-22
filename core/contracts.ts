@@ -365,6 +365,8 @@ export function discover() {
     ].filter((n) => existsSync(n)),
   };
 }
+/** User-invoked entry points. Never load these into worker prompts. */
+export const manualSkills = ["discovery", "init", "run"];
 export function resolveConfig(file: string, override?: string) {
   const cfg = config.parse(parse(read(file), { maxAliasCount: 10 }));
   if (override) cfg.project.profiles = ids.parse(override.split(","));
@@ -373,7 +375,7 @@ export function resolveConfig(file: string, override?: string) {
   for (const p of cfg.project.profiles)
     if (!c.profiles.has(p)) throw Error("Unknown profile " + p);
   for (const s of cfg.skills.enable)
-    if (s === "init" || s === "run" || !c.skills.includes(s))
+    if (manualSkills.includes(s) || !c.skills.includes(s))
       throw Error("Unknown or invocation-only skill " + s);
   for (const key of Object.keys(cfg.quality.commands))
     if (/^(review-|required-|project$|approval$|secret-scan$)/.test(key))

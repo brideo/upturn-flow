@@ -4,6 +4,7 @@ Reviewed 2026-12-20. Apply the installed stack version and local constraints. Se
 
 | Skill | Required review evidence | Source |
 |---|---|---|
+| [discovery](../skills/discovery/SKILL.md) | Recompute the commercial case, open cited sources and trace each claim to a client answer or labelled assumption. | [Reference](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works) |
 | [run](../skills/run/SKILL.md) | Carry one run ID through independent reviews and report the actual terminal state. | [Reference](https://code.claude.com/docs/en/skills) |
 | [init](../skills/init/SKILL.md) | Review project discovery, interview answers, scoped preset, diff, and remaining blockers before execution. | [Reference](https://code.claude.com/docs/en/skills) |
 | [design-system](../skills/design-system/SKILL.md) | Attach paired screenshots and map selectors to component paths and computed token values. | [Reference](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) |

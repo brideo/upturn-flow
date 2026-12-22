@@ -1,7 +1,7 @@
 {
   "name": "upturn-flow",
-  "version": "0.1.2",
-  "description": "Engineering skills for page rebuilds, accessibility, SEO, performance, security and framework-specific reviews.",
+  "version": "0.1.3",
+  "description": "Website consultations and engineering skills for page rebuilds, accessibility, SEO, performance, security and framework-specific reviews.",
   "author": { "name": "Upturn Studio" },
   "repository": "https://github.com/brideo/upturn-flow"
 }
